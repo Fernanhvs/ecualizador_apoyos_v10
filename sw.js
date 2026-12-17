@@ -1,6 +1,6 @@
 // Ecualizador de escolarización: caché para uso sin conexión.
 // Al cambiar cualquier archivo, sube el número de VERSION para que los móviles se actualicen.
-const VERSION = 'ecualizador-v8-2026-12-16';
+const VERSION = 'ecualizador-v8b-2026-12-17';
 const FILES = [
   './',
   './index.html',
@@ -32,3 +32,4 @@ self.addEventListener('fetch', e => {
   }
   e.respondWith(caches.match(req).then(r => r || fetch(req)));
 });
+
