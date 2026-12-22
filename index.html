@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecualizador de escolarización</title>
+<meta name="claude:search" content="Aplicación, pantalla a pantalla, del ecualizador de escolarización. Se recorren etapa, hipótesis de partida, ecualizador del alumno, ecualizador de las necesidades de apoyo, barreras del entorno, resultado e informe con una barra de pasos y botones Anterior y Siguiente. Aspecto de mesa de mezclas en verde y blanco, pensado para el móvil.">
+<meta name="theme-color" content="#0f7a3d">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+@font-face{font-family:Inter;font-weight:400 600;font-display:swap;src:url(./Inter-85f3b6.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Grotesk';font-weight:500 700;font-display:swap;src:url(./SpaceGrotesk-a57c94.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style>
+<style>
+/* VOICE: herramienta técnica de un equipo de orientación, sobria y exacta
+   IDEA: mesa de mezclas de doble canal: funcionamiento y necesidades de apoyo del alumno, con el equilibrio leído por modalidad
+   PICTURE: los dos ecualizadores grandes, con el veredicto de las cuatro modalidades encima
+   COLOUR and TYPE: cobalto sobre blanco, tinta casi negra, ámbar y carmín solo para estados; Space Grotesk + Inter
+   LAYOUT: franja de título, veredicto, dos mesas, rúbrica del eje seleccionado, reglas */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5368,#9aa4bf);--pale:light-dark(#ecf7ef,#0f1f17);--line:light-dark(#d3e4d8,#24402f);--co:light-dark(#0f7a3d,#2a9a5a);--co2:light-dark(#9fd8b3,#1f6b40);--dk:light-dark(#2c3548,#8892ad);--am:light-dark(#b86e00,#f0a43a);--rd:light-dark(#c1121f,#ff5a66);--off:light-dark(#e9ecf4,#1b2136)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{background:var(--co);color:#fff}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{margin:8px 0 0;max-width:70ch;opacity:.92}
+</style>
+<style>
+.top .sub{margin:8px 0 0;max-width:70ch;opacity:.92}
+.navr{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.navr .navb{margin-top:0}.navb[hidden]{display:none}a.navb{text-decoration:none}.opbox{margin:18px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px;color:var(--mute)}a.opr{display:inline-flex;align-items:center;gap:8px;background:var(--co);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;text-decoration:none}
+.navb{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px}
+.navb:hover{background:rgba(255,255,255,.15)}
+.navb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.intro .wrap{max-width:80ch}
+.intro h2{font-size:clamp(22px,2.6vw,28px);margin:30px 0 8px;color:var(--co)}
+.intro h2:first-of-type{margin-top:6px}
+.intro p,.intro li{font-size:16px;line-height:1.6}
+.intro ol,.intro ul{padding-left:24px;margin:8px 0}
+.intro li{margin:6px 0}
+.intro .uso>li{margin:12px 0}
+.intro .uso ul{margin-top:6px}
+.intro .nota{margin-top:30px;border-left:4px solid var(--am);background:var(--pale);border-radius:8px;padding:6px 18px 12px}
+.intro .nota h2{color:var(--ink);margin-top:10px}
+.go{display:flex;justify-content:center;margin:34px 0 10px}
+.gobtn{display:inline-flex;align-items:center;gap:10px;background:var(--co);color:#fff;border:0;border-radius:12px;padding:16px 30px;min-height:56px;font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;font-weight:600;box-shadow:0 10px 24px -12px var(--co)}
+.gobtn:hover{filter:brightness(1.08)}
+.gobtn:focus-visible{outline:3px solid var(--co);outline-offset:4px}
+.puente{margin:18px auto 8px;max-width:520px;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;cursor:zoom-in;display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.puente svg{display:block;width:100%;height:auto}
+.puente-cap{display:block;font-size:14px;color:var(--mute);margin:0 0 24px;text-align:center}
+.pz-ov{position:fixed;inset:0;z-index:1000;background:rgba(5,8,15,.96);display:none;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.pz-ov.on{display:block}
+.pz-ov .pz-in{min-height:100%;display:flex;align-items:center;justify-content:center;padding:56px 12px 24px;box-sizing:border-box;width:max-content;min-width:100%}
+.pz-ov svg{display:block;background:#fff;border-radius:10px;width:min(1600px,max(96vw,1100px));height:auto}
+.pz-hint{position:fixed;top:14px;left:12px;right:68px;z-index:1001;color:#fff;font-size:14px;line-height:1.3;display:none}
+@media (max-width:900px){.pz-hint{display:block}}
+.pz-x{position:fixed;top:10px;right:12px;z-index:1001;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0b0f1a;font-size:24px;line-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px}
+@media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:24px}
+.psub{margin:-6px 0 12px;font-size:14px;color:var(--mute)}
+.ph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 12px;min-height:44px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff}
+.groups{display:flex;gap:10px;padding-bottom:6px}
+.grp{flex:none}
+.gh{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid var(--line);margin-bottom:8px;padding-bottom:4px}
+.gh b{color:var(--ink);font-family:"Space Grotesk"}
+.cols{display:flex;gap:3px}
+.col{width:clamp(36px,3.6vw,50px);display:flex;flex-direction:column;align-items:center;border-radius:8px;padding:4px 2px;cursor:pointer}
+.col.sel{background:var(--pale)}
+.cells{display:flex;flex-direction:column;gap:3px;width:78%}
+.c{height:26px;border:0;border-radius:4px;background:var(--off);padding:0;position:relative}
+.c.on{background:var(--co)}
+.d .c.on{background:var(--dk)}
+.t .c.on{background:var(--mute)}
+.noref .c.gh2::after,.noref .legend .ol{display:none}
+.c.rt::after,.c.rm::after,.c.rb::after{content:"";position:absolute;left:-6px;right:-6px;top:-3px;bottom:-3px;border:3px solid var(--rd)}
+.c.rt::after{border-bottom:0;border-radius:6px 6px 0 0}.c.rm::after{border-top:0;border-bottom:0}.c.rb::after{border-top:0;border-radius:0 0 6px 6px}
+.noref .c.rt::after,.noref .c.rm::after,.noref .c.rb::after{display:none}
+.c.gh2::after{content:"";position:absolute;inset:-3px -6px;border:3px solid var(--rd);border-radius:6px}
+.col.mv{animation:pulse 1.2s ease}@keyframes pulse{0%{background:color-mix(in srgb,var(--am) 45%,transparent)}100%{background:transparent}}
+.msg{min-height:24px;font-size:14px;margin:8px 0 0;color:var(--ink)}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--co)}
+.legend .ol::before{background:var(--rd);height:4px;border-radius:2px;vertical-align:3px}
+.trk{position:relative;width:100%;height:170px;touch-action:none;cursor:pointer;border-radius:6px;outline:none}
+.trk:focus-visible{box-shadow:0 0 0 3px var(--co)}
+.trk .slot,.trk .fill{position:absolute;left:50%;width:6px;margin-left:-3px;border-radius:3px}
+.trk .slot{top:14px;bottom:14px;background:light-dark(#20263a,#04060c);box-shadow:inset 0 1px 2px #0008}
+.trk .fill{bottom:14px;background:var(--co)}
+.d .trk .fill{background:var(--dk)}
+.trk .tk{position:absolute;left:0;right:0;height:0}
+.trk .tk::before,.trk .tk::after{content:"";position:absolute;top:-1px;width:20%;height:2px;background:light-dark(#9aa3bb,#4a5677)}
+.trk .tk::before{left:2px}.trk .tk::after{right:2px}
+.trk .rf{position:absolute;left:0;right:0;height:4px;margin-top:-2px;background:var(--rd);border-radius:2px}
+.trk .rb{position:absolute;right:0;width:4px;background:var(--rd);border-radius:2px}
+.noref .trk .rf,.noref .trk .rb{display:none}
+.trk .cap{position:absolute;left:50%;width:86%;max-width:44px;height:24px;transform:translate(-50%,-50%);border-radius:5px;z-index:1;
+ background:linear-gradient(180deg,#fafbff 0%,#d9dceb 30%,#b8bdd2 45%,var(--co) 45%,var(--co) 55%,#b8bdd2 55%,#d9dceb 75%,#f3f4fa 100%);
+ box-shadow:0 5px 8px #0005,0 1px 2px #0006,inset 0 1px 0 #fff}
+.d .trk .cap{background:linear-gradient(180deg,#fafbff 0%,#d9dceb 30%,#b8bdd2 45%,var(--dk) 45%,var(--dk) 55%,#b8bdd2 55%,#d9dceb 75%,#f3f4fa 100%)}
+.cn{font-size:13px;line-height:1.15;text-align:center;margin-top:6px;min-height:46px;overflow-wrap:anywhere;hyphens:auto}
+.cv{font-family:"Space Grotesk";font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--off)}
+.dot.ok{background:var(--co)}.dot.dep{background:var(--am)}.dot.no{background:var(--rd)}.dot.res{background:var(--dk)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px;min-height:44px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.modp{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.modp h3{font-size:18px}
+.modp .meta{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mrow .mn{font-weight:600;font-size:15px}
+.mrow .mh{font-size:13px;color:var(--mute)}
+.mrow .seg button{font-size:14px;padding:7px 12px;min-height:40px}
+.mrow .seg button[data-v=d][aria-pressed=true]{background:var(--dk)}
+.mfx{font-size:13px;color:var(--ink)}
+.mfx.pend{color:var(--am);font-weight:600}
+.c.gm::before{content:"";position:absolute;inset:-3px -6px;border:3px dashed var(--am);border-radius:6px}
+.cen{font-size:12px;text-align:center;font-weight:600;color:var(--am);min-height:16px}
+.cenres{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--am);border-radius:8px;padding:10px 14px;margin:0 0 16px;max-width:90ch;font-size:15px}
+.cenres ul{margin:4px 0 0;padding-left:18px}
+.legend .gm::before{background:transparent;border:3px dashed var(--am)}
+.why{font-size:13px;margin:4px 0 0;color:var(--ink)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+</style>
+<style>
+.stg{background:var(--pale);padding-block:16px}
+.stg.s2{border-top:1px solid var(--line)}
+.stg .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.stg h2{font-size:20px}
+.stg .seg button{font-size:16px;padding:10px 22px}
+.hipn{flex:0 0 100%;margin:-6px 0 0;font-size:14px;color:var(--mute)}
+.hipl{flex:0 0 100%;font-weight:600;margin-bottom:-6px}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.hipc{white-space:nowrap}.plan .hipc .tag{margin-left:6px}
+</style>
+<style>
+.barb{padding-top:0}
+.barb .bx{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.barb h2{font-size:22px;margin-bottom:8px}
+.barb .bt{font-weight:600;margin:0 0 4px;max-width:85ch}
+.barb .bm2{font-size:15px;margin:0 0 10px;max-width:85ch}
+.brow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.brow>span{flex:1;min-width:14em}
+.brow small{color:var(--mute)}
+.brow .seg button{min-height:40px;padding:7px 14px;text-decoration:none}
+.brow .seg button[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.brow .seg button.tip.on{outline:2px solid var(--co);outline-offset:-2px}
+</style>
+<style>
+.res{background:var(--pale)}
+.res .verd{margin-top:0}
+.verd{font-size:clamp(20px,2.6vw,28px);margin-bottom:6px}
+.vsub{color:var(--mute);margin:0 0 16px;max-width:80ch}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column}
+.eqt{margin:auto 0 0;padding-top:10px;font-weight:600;color:var(--co);font-size:14px}
+.cb{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}.btn.sm{padding:8px 10px;font-size:13px}.btn[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.card.best{border:2px solid var(--co);box-shadow:0 6px 20px -12px var(--co)}
+.card.cur{outline:2px dashed var(--dk);outline-offset:3px}
+.card h3{font-size:17px}
+.tag{display:inline-block;margin:8px 0 6px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--off)}
+.tag.ok{background:var(--co);color:#fff}.tag.dep{background:var(--am);color:#fff}.tag.no{background:var(--rd);color:#fff}.tag.res{background:var(--dk);color:#fff}
+.card ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
+.meter{display:flex;gap:3px;margin-top:8px}.meter i{flex:1;height:6px;border-radius:3px;background:var(--off)}
+.meter i.ok{background:var(--co)}.meter i.dep{background:var(--am)}.meter i.no{background:var(--rd)}.meter i.res{background:var(--dk)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cur{position:relative;height:96px;margin:18px 0 0}
+.cur .trk,.cur .fill,.cur .amb{position:absolute;top:22px;height:10px;border-radius:5px}
+.cur .trk{left:12.5%;right:12.5%;background:var(--line)}
+.cur .fill{left:12.5%;background:var(--co)}
+.cur .amb{background:repeating-linear-gradient(45deg,var(--am) 0 6px,transparent 6px 12px)}
+.cur .stp{position:absolute;top:17px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transform:translateX(-50%)}
+.cur .stp.on{border-color:var(--co);background:var(--co)}
+.cur .stp.off{border-color:var(--rd);background:var(--bg);border-style:dashed}
+.cur .knob{position:absolute;top:7px;width:40px;height:40px;border-radius:50%;background:var(--co);border:4px solid var(--bg);box-shadow:0 3px 10px rgba(0,0,0,.3);transform:translateX(-50%);transition:left .35s ease}
+.cur .knob.dep{background:var(--am)}.cur .knob.none{background:var(--rd)}
+.cur .lbl{position:absolute;top:54px;width:25%;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.2;color:var(--mute);padding:0 4px}
+.cur .lbl.at{color:var(--ink);font-weight:600}
+.cur .lbl small{display:block;font-size:12px;color:var(--co);font-weight:600}
+.cur{height:124px}.cur .trk,.cur .fill,.cur .amb,.cur .gap{top:42px}.cur .stp{top:37px}.cur .knob{top:27px}.cur .lbl{top:80px}
+.cur .gap{position:absolute;height:10px;border-radius:5px;background:repeating-linear-gradient(45deg,var(--co2) 0 6px,transparent 6px 12px);outline:1px solid var(--co2)}
+.cur .knob.adj{background:var(--bg);border:4px dashed var(--co);box-shadow:none;z-index:1}.cur .knob.now{z-index:2}
+.cur .flag{position:absolute;top:2px;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;color:var(--co)}.cur .flag.adj{font-weight:600}
+.cur .gl{position:absolute;top:58px;transform:translateX(-50%);font-size:11.5px;color:var(--co);font-weight:600;white-space:nowrap}
+.leg2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.leg2 i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.leg2 i.n{background:var(--co)}.leg2 i.a{border:3px dashed var(--co);width:9px;height:9px}.leg2 i.g{border-radius:3px;width:22px;height:9px;background:repeating-linear-gradient(45deg,var(--co2) 0 4px,transparent 4px 8px);outline:1px solid var(--co2)}
+.mx th.adj{outline:2px dashed var(--co);outline-offset:-2px;border-radius:8px 8px 0 0}.mx td.mc.adj .k{outline:2px dashed var(--co);outline-offset:-2px}
+.mx td.nd s{display:block;text-decoration:none;color:var(--mute);font-size:12px;font-weight:500;margin-top:2px}
+.mx tr.hit td.ax{position:relative;padding-left:18px}
+.mx .bmk{position:absolute;left:4px;top:5px;bottom:5px;width:10px;cursor:help;display:flex;text-decoration:none}.mx .bmk::before{content:'';width:4px;border-radius:2px;background:var(--am)}
+.repo table.bt{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}.repo table.bt td,.repo table.bt th{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}.repo table.bt th{background:var(--pale);font-weight:600}
+.cur .lbl small.h{color:var(--dk);border:1px solid var(--line);border-radius:8px;padding:0 5px;margin:3px auto 0;width:max-content;max-width:100%}
+.arrow{margin:6px 0 0;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:16px}.arrow>span:last-child{text-align:right}
+.ph3{font-size:19px;margin:22px 0 8px}
+.plan{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.plan th,.plan td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:13px;color:var(--mute);font-weight:600}
+.plan tr.drv td{background:color-mix(in srgb,var(--co) 10%,transparent)}
+.plan tr.drv td:first-child{box-shadow:inset 4px 0 0 var(--co)}
+.plan .dm{display:block;font-size:12px;color:var(--mute)}
+.plan .tag{margin:0}
+.mx{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:13.5px}
+.mx th{font-size:12px;color:var(--mute);font-weight:600;padding:8px 3px;vertical-align:bottom;line-height:1.2;text-align:center}
+.mx th:first-child{text-align:left;padding-left:10px}.mx th small{display:block;font-weight:400;font-size:11px}.mx th small.h{color:var(--co);font-weight:600}
+.mx th.now{color:var(--co);box-shadow:inset 0 0 0 2px var(--co);border-radius:8px 8px 0 0}.mx th.off,.mx td.off{opacity:.45}
+.mx td{border-top:1px solid var(--line);padding:5px 3px;vertical-align:middle}
+.mx td.ax{padding-left:10px;line-height:1.25}.mx td.ax i{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.mx td.nd{text-align:center;width:46px}.mx td.nd .tip{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.mx td.mc{text-align:center;width:15%;padding:4px 2px}.mx td.mc.now .k{box-shadow:inset 0 0 0 2px var(--co)}
+.mx .k{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px;border-radius:8px;font-weight:700;font-size:15px}
+.mx .k small{font-weight:500;font-size:11px;opacity:.9}
+.k.ok{background:color-mix(in srgb,var(--co) 16%,var(--bg));color:var(--co)}.k.dep{background:color-mix(in srgb,var(--am) 22%,var(--bg));color:var(--am)}.k.no{background:color-mix(in srgb,var(--mute) 12%,var(--bg));color:var(--mute)}
+.mx tr.dom td{border-top:0;padding:12px 10px 2px;font-weight:700;font-size:12px;color:var(--co)}
+.mx tr.drv td.ax{box-shadow:inset 4px 0 0 var(--co);background:color-mix(in srgb,var(--co) 8%,transparent)}
+.mx tfoot td{text-align:center;font-size:11.5px;font-weight:600;color:var(--mute)}.mx tfoot td.now{color:var(--co)}
+.mx .mc .tip,.mx td.nd .tip{text-decoration:none}.mx .mc .tip{display:block}
+.mxl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 0}.mxl span{display:inline-flex;align-items:center;gap:6px}.mxl .k{display:inline-flex;width:24px;height:20px;min-height:0;border-radius:5px;align-items:center;justify-content:center;font-size:13px}
+.tip{cursor:help;text-decoration:underline dotted var(--mute);text-underline-offset:3px;border-radius:3px}
+.tip:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.tip.on{background:color-mix(in srgb,var(--co) 15%,transparent)}
+#tipbox{position:fixed;z-index:50;max-width:min(360px,calc(100vw - 24px));background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);pointer-events:none}
+#lims{margin-top:14px}
+#lims h3{font-size:17px;margin:0 0 6px}
+#lims ul{margin:0;padding-left:20px;max-width:90ch;font-size:15px}
+#lims li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.plan tr{border-bottom:1px solid var(--line);padding-inline:10px}.cur .lbl{font-size:11px}.cur{height:170px}.cur .flag{font-size:10.5px}.cur .gl{display:none}.stack td{padding-inline-start:9.5em}.stack td::before{width:9em;margin-inline-start:-9.5em}}
+</style>
+<style>
+.desc{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.desc h3{font-size:18px}
+.desc .meta{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.lv{display:grid;gap:6px}
+.desc .def{font-size:15px;margin:4px 0 8px;max-width:75ch}
+.cn .tip{text-decoration-thickness:1px}
+.lv button{display:flex;align-items:flex-start;height:auto;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;min-height:44px;font-size:15px;line-height:1.4}
+.lv button b{flex:none;width:34px;font-family:"Space Grotesk";font-size:18px;color:var(--co)}
+.lv button span{flex:1;min-width:0}
+.lv button.cur{border:2px solid var(--co);background:var(--pale)}
+.lv small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+</style>
+<style>
+.rules{background:var(--pale)}
+.rules h2{font-size:22px;margin-bottom:10px}
+.rules p,.rules li{max-width:80ch}
+.rules details{margin-top:8px}
+.rules summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;font:14px/1.45 Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+</style>
+<style>
+.inf{border-top:1px solid var(--line)}
+.inf h2{font-size:24px;margin-bottom:6px}
+.inf .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:start}
+@media(max-width:860px){.inf .row{grid-template-columns:minmax(0,1fr)}}
+.inf label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.inf input{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.src{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0 0}.src legend{font-weight:600;font-size:14px;padding:0 4px}.src label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin:2px 0;min-height:36px}.src input{width:18px;height:18px;accent-color:var(--co)}
+.inf .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.repo{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg);font-size:15px;line-height:1.5}
+.repo h3{font-size:20px;margin:0 0 4px}
+.repo h4{font-family:"Space Grotesk";font-size:16px;margin:16px 0 6px;color:var(--co)}
+.repo .meta{color:var(--mute);font-size:14px;margin:0 0 8px}
+.repo ul{margin:4px 0;padding-left:20px}.repo li{margin:2px 0}
+.repo .lv{display:inline-block;min-width:22px;font-weight:600}
+.repo .tg{font-size:13px;color:var(--mute)}
+.repo .foot{font-size:13px;color:var(--mute);margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+</style>
+<style>
+/* ---------- navegación por pantallas ---------- */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1;width:100%}
+.screen,.pane{display:none}.screen.on,.pane.on{display:block}
+.in{max-width:960px;margin:0 auto;padding:16px max(4vw,16px) 28px}
+.in>h2,.in .ph h2{font-size:24px}
+.steps{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button,.pills button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:44px;font-weight:600;font-size:14px;line-height:1.2}
+.steps button.on,.pills button.on{background:var(--co);border-color:var(--co);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.pills button{padding:0 12px}
+.bar{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;gap:10px}
+.bar .btn{min-height:48px;font-weight:600;font-size:15px;padding:8px 16px;line-height:1.2}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+@media(min-width:700px){.steps{justify-content:center}.bar{padding-inline:max(16px,calc(50vw - 464px))}}
+/* presentación y desplegables */
+.intro h2,.intro h2:first-of-type{margin-top:20px}.pane>h2:first-child{margin-top:4px!important}
+.intro p,.intro li{max-width:75ch}
+.intro .nota{margin-top:4px}
+.acc details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg)}
+.acc summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--co);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0}
+.acc details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc summary:focus-visible{outline:3px solid var(--co);outline-offset:2px;border-radius:10px}
+.acc details>div{padding:0 14px 14px}.acc p,.acc li{max-width:75ch}.acc p{margin:0 0 10px}.acc ul,.acc ol{padding-left:22px;margin:6px 0 10px}
+/* etapa e hipótesis */
+.stack1{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.stack1 .hipn,.stack1 .hipl{flex:none;margin:0}.stack1 .hipl{margin-bottom:-6px}
+.stack1 .seg button{font-size:16px;padding:10px 18px}
+#hipx{width:100%}
+@media(max-width:640px){.stack1 #pick,.stack1 #pick2{display:flex;flex-direction:column;width:100%}.stack1 #pick button,.stack1 #pick2 button{text-align:left}.stack1 #pick button+button,.stack1 #pick2 button+button{border-top:1px solid var(--line)}.stack1 .btn{width:100%;text-align:left}}
+/* ecualizadores */
+.eq .groups{gap:14px}.eq .grp{flex:1 1 0}.eq .cols{gap:6px}.eq .col{flex:1 1 0;width:auto}
+.eq .trk{max-width:64px;height:150px}.eq .cn{min-height:32px}
+.eq .grp:nth-child(1):not(:last-child){flex-grow:2}
+.vt .eq .grp{flex-grow:3}.vt #env .grp.o{flex-grow:7}.vt #env .grp.d{flex-grow:2}
+.vt .eq .groups{gap:6px}.vt .eq .cols{gap:2px}.vt .eq .col{padding-inline:0}
+.vt .eq .gh{min-height:42px;align-items:flex-end;font-size:12px;gap:2px}
+.vt .eq .cn{writing-mode:vertical-rl;transform:rotate(180deg);height:124px;min-height:0;display:flex;align-items:center;justify-content:flex-end;white-space:nowrap}
+.eq .desc{margin-top:12px}
+@media(min-width:860px){.eq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}.eq .desc{margin-top:0;border-top:0;padding-top:0}.eq .trk{height:220px}.vt .eq{grid-template-columns:minmax(0,1fr)}}
+/* barreras */
+.barb .brow{flex-wrap:nowrap}.barb .brow>span{min-width:0}.barb .brow .seg{flex:none;flex-wrap:nowrap}.barb .brow .seg button{min-width:44px;min-height:44px;padding:0 8px}
+.bdom{font-size:15px;color:var(--co);margin:16px 0 6px}.bdom:first-child{margin-top:4px}
+.res{background:none}.res .ph3{margin-top:4px}#lims{margin-top:4px}
+.inf{border-top:0}.repo{margin-top:12px}
+.cur .trk{width:auto;touch-action:auto;cursor:default}
+.pills{margin-top:8px}.pills button{font-size:13px;padding:0 11px}
+.guia{display:none;margin:0 0 10px}.d1 .guia{display:block}
+#prev{white-space:nowrap;flex:none}
+.eq .legend{margin-top:4px}.eq .ph{margin:0!important;gap:0 14px}
+.vt #stu .grp{flex:1 1 0}.vt #stu .gh{flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.vt .eq .cn{height:140px}
+@media(max-width:480px){.stack1 #stage{display:flex;width:100%}.stack1 #stage button{flex:1;padding:10px 6px;font-size:15px}
+.mx th{font-size:11px;padding-inline:2px}.mx th small,.mx th small.h{font-size:10px;hyphens:auto;overflow-wrap:anywhere}.mx td.ax{font-size:12.5px;padding-left:6px;hyphens:auto}.mx tr.hit td.ax{padding-left:14px}.mx .bmk{left:1px}.mx th:first-child{padding-left:6px}.mx td.nd{width:40px}.mx td.nd .tip{width:34px}
+.mx td.mc{padding:4px 1px}.repo{padding:14px 12px}}
+#env .gh{min-height:46px;align-items:flex-end}
+@media(max-width:480px){.vt #env .gh{min-height:62px}}
+</style>
+</head>
+<body>
+<nav class="steps" id="steps" aria-label="Pasos"></nav>
+<main id="mainx">
+<section class="screen " data-screen="inicio">
+<header class="band top"><div class="wrap">
+<h1>Ecualizador de escolarización</h1>
+<p class="sub">Ayuda a estimar los apoyos que necesita la alumna o el alumno con quien estás trabajando y a decidir qué modelo de apoyo puede darlos.</p>
+<div class="navr"><a class="navb opb" href="https://docs.google.com/forms/d/e/1FAIpQLScPjLpbHrum5VX4d47YquWFE_YpUjgIbswzcSCkbKCBAWzYyw/viewform" target="_blank" rel="noopener">Enviar mi opinión <span aria-hidden="true">↗</span></a></div>
+</div></header><div class="in intro"><div class="pills" role="group" aria-label="Apartados"><button data-go="inicio-que">Qué es</button><button data-go="inicio-para">Para qué sirve</button><button data-go="inicio-modelos">Modelos de apoyo</button><button data-go="inicio-uso">Cómo se usa</button><button data-go="inicio-cuenta">Para tener en cuenta</button></div><div class="pane" data-pane="que">
+<h2>Contexto</h2>
+<p>Esta aplicación sólo tiene sentido en el contexto de la Administración educativa de la Comunidad de Madrid. La oferta de apoyos de cada modelo que aparece en ella responde a cómo se definen y se dotan esos recursos en la normativa de esta comunidad autónoma, por lo que no es trasladable a otros contextos legislativos.</p>
+
+<h2>Modelo mental de inclusión educativa</h2>
+<p>En el uso de esta aplicación subyace un modelo mental de la inclusión coherente con la siguiente ecuación: INCLUSIÓN = APRENDIZAJE + PARTICIPACIÓN + BIENESTAR. Esto es así porque no puede haber inclusión sin aprendizaje, sin participación y sin sensación de bienestar y seguridad afectiva.</p>
+
+<h2>Qué es</h2>
+<p>Una aplicación que puede ayudar a estimar los apoyos que necesita la alumna o el alumno con quien estás trabajando y a decidir qué modelo de apoyo puede darlos. Puesto que se parte de la premisa de estar considerando la existencia de necesidades educativas especiales, se parte siempre de la ordinaria con apoyo específico de PT/AL.</p>
+
+<h2>Por qué un ecualizador</h2>
+<p>La aplicación usa la analogía de un ecualizador de sonido. Cada columna es un control que se sube o se baja por niveles. En el primer ecualizador las columnas describen el funcionamiento de la alumna o el alumno. En el segundo aparecen los apoyos que necesita para aprender, participar y sentirse bien al nivel que se espera de sus iguales de la misma edad. Igual que en una mesa de sonido, lo que importa no es cada control por separado, sino el perfil que forman juntos y qué modelo de apoyo puede dar ese conjunto de apoyos que has ecualizado. Desde esa lógica, ecualizar es ajustar los controles hasta que el perfil obtenido se parezca a la realidad (al funcionamiento del alumno y a los apoyos que necesita).</p>
+
+
+</div>
+<div class="pane" data-pane="para">
+<h2>Para qué sirve</h2>
+<p>Esta aplicación está pensada para ayudar a decidir qué modelo de apoyo puede funcionar mejor para la alumna o el alumno con quien estás trabajando. Para ello parte de su <i>funcionamiento</i> en distintas dimensiones y, desde ahí, estima sus <i>necesidades de apoyo</i>: la distancia entre lo que hace hoy y lo que se espera de sus iguales de la misma edad sin discapacidad en un entorno ordinario, expresado esto en términos del apoyo que haría falta para cubrir esa distancia. Esa distancia depende también del entorno: las barreras que no se minimizan o no se eliminan agrandan esa distancia (y con ello las <i>necesidades de apoyo</i> aumentan en intensidad). Y viceversa, cuando las barreras se minimizan o eliminan, la distancia entre el funcionamiento del alumno y las exigencias del entorno se reduce (y con ello las <i>necesidades de apoyo</i> disminuyen en intensidad). Después, compara esa estimación de apoyos con la oferta de apoyos de cada modelo dos veces: con el entorno tal como está hoy y con esas barreras ajustadas.</p><p>Esa oferta de apoyos es hipotética y orientativa. Es decir, en ninguna disposición legal se establece qué <i>nivel de funcionamiento</i> se espera idealmente para ningún alumno en ninguno de los modelos de apoyo, ninguna disposición legal establece de manera clara e inequívoca qué <i>necesidades de apoyo</i> debe tener un alumno candidato idóneo a alguno de los modelos de apoyo, y ninguna disposición legal recoge de manera estricta ni inequívoca qué barreras son las que deben eliminarse o minimizarse para disminuir las <i>necesidades de apoyo</i> resultantes.</p><p>Esta aplicación, por tanto, modeliza un proceso de toma de decisiones y un marco de decisión con estimaciones, cálculos y sugerencias, que están basadas en la experiencia de quien ha creado la aplicación.</p><p>Está fundamentada, conceptualmente, en el paradigma de apoyos de la AAIDD como marco teórico general validado por investigación, y en el modelo de barreras para la inclusión de Booth y Ainscow, y supone una trasposición de ese modelo conceptual a las vías actuales de escolarización para alumnado con necesidades educativas especiales según el marco legal vigente en el sistema educativo de la Comunidad de Madrid.</p><p>Por tanto, la aplicación sólo sirve, en caso de hacerlo, como modelo para tomar decisiones de esta índole en un contexto (el del caso y el centro sobre el que estés trabajando), desde un punto de vista técnico específico (paradigma de apoyos de la AAIDD y el del modelo de barreras para la inclusión de Booth y Ainscow) y en un marco normativo específico (el que aplica en la Comunidad de Madrid).</p>
+<button type="button" class="puente" id="puente" aria-label="Ampliar la imagen: los apoyos son el puente entre el alumno y su entorno"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Los apoyos son el puente entre el alumno y su entorno: en aprendizaje, participación y bienestar, la distancia entre lo que el alumno hace hoy y lo que se espera a su edad en un entorno escolar ordinario se cubre con un puente de apoyos. Cuando el puente funciona, el alumno participa, aprende y se siente bien en la escuela." viewBox="0 0 1600 950" font-family="Inter, 'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><marker id="pz-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F6B7A"/></marker><linearGradient id="pz-trk" x1="0" x2="1"><stop offset="0" stop-color="#DDEFEA"/><stop offset="1" stop-color="#4A5A70"/></linearGradient></defs><rect width="1600" height="950" fill="#FFFFFF"/><text x="80" y="70" font-size="34" font-weight="700" fill="#1F2933" text-anchor="start"><tspan x="80" dy="0">Los apoyos son el puente entre el alumno y su entorno</tspan></text><text x="80" y="108" font-size="19" font-weight="400" fill="#5F6B7A" text-anchor="start"><tspan x="80" dy="0">Modelo de funcionamiento humano y de apoyos de la AAIDD (Thompson et al., 2009; Schalock et al., 2021)</tspan></text><text x="340.0" y="205" font-size="18" font-weight="700" fill="#0f7a3d" text-anchor="middle"><tspan x="340.0" dy="0">EL ALUMNO</tspan></text><text x="340.0" y="230" font-size="17" font-weight="400" fill="#0f7a3d" text-anchor="middle"><tspan x="340.0" dy="0">lo que hoy hace por sí mismo</tspan></text><text x="780" y="205" font-size="18" font-weight="700" fill="#9A6514" text-anchor="middle"><tspan x="780" dy="0">LA DISTANCIA</tspan></text><text x="780" y="230" font-size="17" font-weight="400" fill="#9A6514" text-anchor="middle"><tspan x="780" dy="0">se cubre con un puente de apoyos</tspan><tspan x="780" dy="20">(necesidad de apoyo)</tspan></text><text x="1175.0" y="205" font-size="18" font-weight="700" fill="#4A5A70" text-anchor="middle"><tspan x="1175.0" dy="0">EL ENTORNO</tspan></text><text x="1175.0" y="230" font-size="17" font-weight="400" fill="#4A5A70" text-anchor="middle"><tspan x="1175.0" dy="0">lo que se espera a su edad</tspan><tspan x="1175.0" dy="20">en un entorno escolar ordinario</tspan></text><rect x="80" y="264" width="1210" height="492" rx="8" fill="#EEF2F6"/><rect x="80" y="270" width="390" height="140" rx="8" fill="#0f7a3d"/><text x="104" y="348.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start"><tspan x="104" dy="0">Aprendizaje</tspan></text><rect x="470" y="388" width="590" height="22" fill="#CFE3F0"/><path d="M470,396 q8,-6 16,0 t16,0 M502,396 q8,-6 16,0 t16,0 M534,396 q8,-6 16,0 t16,0 M566,396 q8,-6 16,0 t16,0 M598,396 q8,-6 16,0 t16,0 M630,396 q8,-6 16,0 t16,0 M662,396 q8,-6 16,0 t16,0 M694,396 q8,-6 16,0 t16,0 M726,396 q8,-6 16,0 t16,0 M758,396 q8,-6 16,0 t16,0 M790,396 q8,-6 16,0 t16,0 M822,396 q8,-6 16,0 t16,0 M854,396 q8,-6 16,0 t16,0 M886,396 q8,-6 16,0 t16,0 M918,396 q8,-6 16,0 t16,0 M950,396 q8,-6 16,0 t16,0 M982,396 q8,-6 16,0 t16,0 M1014,396 q8,-6 16,0 t16,0 " fill="none" stroke="#8DB9D6" stroke-width="2" clip-path="none"/><line x1="500" y1="358" x2="500" y2="397.11979316288426" stroke="#9C6B22" stroke-width="3"/><line x1="536" y1="358" x2="536" y2="387.7194599253088" stroke="#9C6B22" stroke-width="3"/><line x1="572" y1="358" x2="572" y2="379.68921574260276" stroke="#9C6B22" stroke-width="3"/><line x1="608" y1="358" x2="608" y2="373.02906061476585" stroke="#9C6B22" stroke-width="3"/><line x1="644" y1="358" x2="644" y2="367.7389945417983" stroke="#9C6B22" stroke-width="3"/><line x1="680" y1="358" x2="680" y2="363.8190175237001" stroke="#9C6B22" stroke-width="3"/><line x1="716" y1="358" x2="716" y2="361.26912956047113" stroke="#9C6B22" stroke-width="3"/><line x1="752" y1="358" x2="752" y2="360.08933065211147" stroke="#9C6B22" stroke-width="3"/><line x1="788" y1="358" x2="788" y2="360.27962079862107" stroke="#9C6B22" stroke-width="3"/><line x1="824" y1="358" x2="824" y2="361.84000000000003" stroke="#9C6B22" stroke-width="3"/><line x1="860" y1="358" x2="860" y2="364.77046825624825" stroke="#9C6B22" stroke-width="3"/><line x1="896" y1="358" x2="896" y2="369.0710255673657" stroke="#9C6B22" stroke-width="3"/><line x1="932" y1="358" x2="932" y2="374.74167193335245" stroke="#9C6B22" stroke-width="3"/><line x1="968" y1="358" x2="968" y2="381.7824073542086" stroke="#9C6B22" stroke-width="3"/><line x1="1004" y1="358" x2="1004" y2="390.19323182993395" stroke="#9C6B22" stroke-width="3"/><path d="M470,406 Q765.0,314 1060,406" fill="none" stroke="#9C6B22" stroke-width="8" stroke-linecap="round"/><rect x="466" y="342" width="598" height="12" fill="#E9A23B"/><line x1="482" y1="342" x2="482" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="496" y1="342" x2="496" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="510" y1="342" x2="510" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="524" y1="342" x2="524" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="538" y1="342" x2="538" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="552" y1="342" x2="552" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="566" y1="342" x2="566" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="580" y1="342" x2="580" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="594" y1="342" x2="594" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="608" y1="342" x2="608" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="622" y1="342" x2="622" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="636" y1="342" x2="636" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="650" y1="342" x2="650" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="664" y1="342" x2="664" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="678" y1="342" x2="678" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="692" y1="342" x2="692" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="706" y1="342" x2="706" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="720" y1="342" x2="720" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="734" y1="342" x2="734" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="748" y1="342" x2="748" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="762" y1="342" x2="762" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="776" y1="342" x2="776" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="790" y1="342" x2="790" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="804" y1="342" x2="804" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="818" y1="342" x2="818" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="832" y1="342" x2="832" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="846" y1="342" x2="846" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="860" y1="342" x2="860" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="874" y1="342" x2="874" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="888" y1="342" x2="888" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="902" y1="342" x2="902" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="916" y1="342" x2="916" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="930" y1="342" x2="930" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="944" y1="342" x2="944" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="958" y1="342" x2="958" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="972" y1="342" x2="972" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="986" y1="342" x2="986" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="1000" y1="342" x2="1000" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="1014" y1="342" x2="1014" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="1028" y1="342" x2="1028" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="1042" y1="342" x2="1042" y2="354" stroke="#B87A1C" stroke-width="1.5"/><line x1="1056" y1="342" x2="1056" y2="354" stroke="#B87A1C" stroke-width="1.5"/><rect x="466" y="354" width="598" height="5" fill="#8A5A14"/><line x1="470" y1="324" x2="1060" y2="324" stroke="#8A5A14" stroke-width="3" stroke-linecap="round"/><line x1="470" y1="333" x2="1060" y2="333" stroke="#8A5A14" stroke-width="1.5"/><line x1="472" y1="324" x2="472" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="498" y1="324" x2="498" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="524" y1="324" x2="524" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="550" y1="324" x2="550" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="576" y1="324" x2="576" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="602" y1="324" x2="602" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="628" y1="324" x2="628" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="654" y1="324" x2="654" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="680" y1="324" x2="680" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="706" y1="324" x2="706" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="732" y1="324" x2="732" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="758" y1="324" x2="758" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="784" y1="324" x2="784" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="810" y1="324" x2="810" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="836" y1="324" x2="836" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="862" y1="324" x2="862" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="888" y1="324" x2="888" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="914" y1="324" x2="914" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="940" y1="324" x2="940" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="966" y1="324" x2="966" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="992" y1="324" x2="992" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="1018" y1="324" x2="1018" y2="342" stroke="#8A5A14" stroke-width="2.5"/><line x1="1044" y1="324" x2="1044" y2="342" stroke="#8A5A14" stroke-width="2.5"/><text x="765.0" y="294" font-size="16" font-weight="600" fill="#7A4E0C" text-anchor="middle"><tspan x="765.0" dy="0">ajustes del currículo y apoyo especializado buena parte del día</tspan></text><rect x="80" y="440" width="620" height="140" rx="8" fill="#0f7a3d"/><text x="104" y="518.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start"><tspan x="104" dy="0">Participación</tspan></text><rect x="700" y="558" width="360" height="22" fill="#CFE3F0"/><path d="M700,566 q8,-6 16,0 t16,0 M732,566 q8,-6 16,0 t16,0 M764,566 q8,-6 16,0 t16,0 M796,566 q8,-6 16,0 t16,0 M828,566 q8,-6 16,0 t16,0 M860,566 q8,-6 16,0 t16,0 M892,566 q8,-6 16,0 t16,0 M924,566 q8,-6 16,0 t16,0 M956,566 q8,-6 16,0 t16,0 M988,566 q8,-6 16,0 t16,0 M1020,566 q8,-6 16,0 t16,0 " fill="none" stroke="#8DB9D6" stroke-width="2" clip-path="none"/><line x1="730" y1="528" x2="730" y2="561.9444444444443" stroke="#9C6B22" stroke-width="3"/><line x1="766" y1="528" x2="766" y2="548.4511111111111" stroke="#9C6B22" stroke-width="3"/><line x1="802" y1="528" x2="802" y2="538.6377777777778" stroke="#9C6B22" stroke-width="3"/><line x1="838" y1="528" x2="838" y2="532.5044444444445" stroke="#9C6B22" stroke-width="3"/><line x1="874" y1="528" x2="874" y2="530.0511111111111" stroke="#9C6B22" stroke-width="3"/><line x1="910" y1="528" x2="910" y2="531.2777777777778" stroke="#9C6B22" stroke-width="3"/><line x1="946" y1="528" x2="946" y2="536.1844444444444" stroke="#9C6B22" stroke-width="3"/><line x1="982" y1="528" x2="982" y2="544.7711111111112" stroke="#9C6B22" stroke-width="3"/><line x1="1018" y1="528" x2="1018" y2="557.0377777777778" stroke="#9C6B22" stroke-width="3"/><path d="M700,576 Q880.0,484 1060,576" fill="none" stroke="#9C6B22" stroke-width="8" stroke-linecap="round"/><rect x="696" y="512" width="368" height="12" fill="#E9A23B"/><line x1="712" y1="512" x2="712" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="726" y1="512" x2="726" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="740" y1="512" x2="740" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="754" y1="512" x2="754" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="768" y1="512" x2="768" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="782" y1="512" x2="782" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="796" y1="512" x2="796" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="810" y1="512" x2="810" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="824" y1="512" x2="824" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="838" y1="512" x2="838" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="852" y1="512" x2="852" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="866" y1="512" x2="866" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="880" y1="512" x2="880" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="894" y1="512" x2="894" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="908" y1="512" x2="908" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="922" y1="512" x2="922" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="936" y1="512" x2="936" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="950" y1="512" x2="950" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="964" y1="512" x2="964" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="978" y1="512" x2="978" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="992" y1="512" x2="992" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="1006" y1="512" x2="1006" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="1020" y1="512" x2="1020" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="1034" y1="512" x2="1034" y2="524" stroke="#B87A1C" stroke-width="1.5"/><line x1="1048" y1="512" x2="1048" y2="524" stroke="#B87A1C" stroke-width="1.5"/><rect x="696" y="524" width="368" height="5" fill="#8A5A14"/><line x1="700" y1="494" x2="1060" y2="494" stroke="#8A5A14" stroke-width="3" stroke-linecap="round"/><line x1="700" y1="503" x2="1060" y2="503" stroke="#8A5A14" stroke-width="1.5"/><line x1="702" y1="494" x2="702" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="728" y1="494" x2="728" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="754" y1="494" x2="754" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="780" y1="494" x2="780" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="806" y1="494" x2="806" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="832" y1="494" x2="832" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="858" y1="494" x2="858" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="884" y1="494" x2="884" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="910" y1="494" x2="910" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="936" y1="494" x2="936" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="962" y1="494" x2="962" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="988" y1="494" x2="988" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="1014" y1="494" x2="1014" y2="512" stroke="#8A5A14" stroke-width="2.5"/><line x1="1040" y1="494" x2="1040" y2="512" stroke="#8A5A14" stroke-width="2.5"/><text x="880.0" y="464" font-size="16" font-weight="600" fill="#7A4E0C" text-anchor="middle"><tspan x="880.0" dy="0">adulto de referencia en el</tspan><tspan x="880.0" dy="18">recreo y en el comedor</tspan></text><rect x="80" y="610" width="770" height="140" rx="8" fill="#0f7a3d"/><text x="104" y="688.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start"><tspan x="104" dy="0">Bienestar</tspan></text><rect x="850" y="728" width="210" height="22" fill="#CFE3F0"/><path d="M850,736 q8,-6 16,0 t16,0 M882,736 q8,-6 16,0 t16,0 M914,736 q8,-6 16,0 t16,0 M946,736 q8,-6 16,0 t16,0 M978,736 q8,-6 16,0 t16,0 M1010,736 q8,-6 16,0 t16,0 " fill="none" stroke="#8DB9D6" stroke-width="2" clip-path="none"/><line x1="880" y1="698" x2="880" y2="723.469387755102" stroke="#9C6B22" stroke-width="3"/><line x1="916" y1="698" x2="916" y2="706.3461224489797" stroke="#9C6B22" stroke-width="3"/><line x1="952" y1="698" x2="952" y2="700.037551020408" stroke="#9C6B22" stroke-width="3"/><line x1="988" y1="698" x2="988" y2="704.5436734693877" stroke="#9C6B22" stroke-width="3"/><line x1="1024" y1="698" x2="1024" y2="719.8644897959183" stroke="#9C6B22" stroke-width="3"/><path d="M850,746 Q955.0,654 1060,746" fill="none" stroke="#9C6B22" stroke-width="8" stroke-linecap="round"/><rect x="846" y="682" width="218" height="12" fill="#E9A23B"/><line x1="862" y1="682" x2="862" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="876" y1="682" x2="876" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="890" y1="682" x2="890" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="904" y1="682" x2="904" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="918" y1="682" x2="918" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="932" y1="682" x2="932" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="946" y1="682" x2="946" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="960" y1="682" x2="960" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="974" y1="682" x2="974" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="988" y1="682" x2="988" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="1002" y1="682" x2="1002" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="1016" y1="682" x2="1016" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="1030" y1="682" x2="1030" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="1044" y1="682" x2="1044" y2="694" stroke="#B87A1C" stroke-width="1.5"/><line x1="1058" y1="682" x2="1058" y2="694" stroke="#B87A1C" stroke-width="1.5"/><rect x="846" y="694" width="218" height="5" fill="#8A5A14"/><line x1="850" y1="664" x2="1060" y2="664" stroke="#8A5A14" stroke-width="3" stroke-linecap="round"/><line x1="850" y1="673" x2="1060" y2="673" stroke="#8A5A14" stroke-width="1.5"/><line x1="852" y1="664" x2="852" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="878" y1="664" x2="878" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="904" y1="664" x2="904" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="930" y1="664" x2="930" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="956" y1="664" x2="956" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="982" y1="664" x2="982" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="1008" y1="664" x2="1008" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="1034" y1="664" x2="1034" y2="682" stroke="#8A5A14" stroke-width="2.5"/><line x1="1060" y1="664" x2="1060" y2="682" stroke="#8A5A14" stroke-width="2.5"/><text x="955.0" y="634" font-size="16" font-weight="600" fill="#7A4E0C" text-anchor="middle"><tspan x="955.0" dy="0">anticipar los cambios</tspan></text><clipPath id="pz-col"><rect x="1060" y="264" width="230" height="492" rx="8"/></clipPath><g clip-path="url(#pz-col)"><rect x="1060" y="264" width="230" height="492" fill="#D6E8F4"/><circle cx="1260" cy="304" r="16" fill="#F6CF5B"/><path d="M1100,334 a14,14 0 0 1 26,-6 a12,12 0 0 1 22,8 a10,10 0 0 1 -4,18 h-40 a10,10 0 0 1 -4,-20 z" fill="#FFFFFF"/><rect x="1078" y="414" width="62" height="150" fill="#E7C9A0"/><rect x="1075" y="408" width="68" height="8" fill="#B5543C"/><rect x="1086" y="434" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1086" y="484" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1112" y="434" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1112" y="484" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1210" y="414" width="62" height="150" fill="#E7C9A0"/><rect x="1207" y="408" width="68" height="8" fill="#B5543C"/><rect x="1218" y="434" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1218" y="484" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1244" y="434" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1244" y="484" width="20" height="28" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><rect x="1140" y="374" width="70" height="190" fill="#DDB98A"/><path d="M1132,376 L1175.0,332 L1218,376 z" fill="#B5543C"/><circle cx="1175.0" cy="406" r="15" fill="#FFFFFF" stroke="#8A5A14" stroke-width="2"/><path d="M1175.0,406 v-10 M1175.0,406 h7" stroke="#1F2933" stroke-width="2"/><text x="1175.0" y="449" font-size="11" font-weight="700" fill="#6B3E12" text-anchor="middle">COLEGIO</text><rect x="1154" y="464" width="42" height="26" rx="2" fill="#9CC3DE" stroke="#FFFFFF" stroke-width="3"/><path d="M1160,564 v-40 a15,15 0 0 1 30,0 v40 z" fill="#8A5A14"/><rect x="1060" y="564" width="230" height="192" fill="#BFD8A2"/><path d="M1160.0,564 L1135.0,756 L1215.0,756 L1190.0,564 z" fill="#E4D8C0"/><rect x="1262" y="554" width="8" height="40" fill="#8A5A14"/><circle cx="1266" cy="542" r="24" fill="#5E9E5A"/><circle cx="1100" cy="600.0" r="8.0" fill="#E9B98F"/><path d="M1090.0,634 v-16.0 a10.0,10.0 0 0 1 20.0,0 v16.0 z" fill="#E76F51"/><circle cx="1130" cy="610.0" r="8.0" fill="#E9B98F"/><path d="M1120.0,644 v-16.0 a10.0,10.0 0 0 1 20.0,0 v16.0 z" fill="#0f7a3d"/><circle cx="1210" cy="600.0" r="8.0" fill="#E9B98F"/><path d="M1200.0,634 v-16.0 a10.0,10.0 0 0 1 20.0,0 v16.0 z" fill="#264653"/><circle cx="1240" cy="610.0" r="8.0" fill="#E9B98F"/><path d="M1230.0,644 v-16.0 a10.0,10.0 0 0 1 20.0,0 v16.0 z" fill="#E9A23B"/><circle cx="1175" cy="600.0" r="8.0" fill="#E9B98F"/><path d="M1165.0,634 v-16.0 a10.0,10.0 0 0 1 20.0,0 v16.0 z" fill="#7B5EA7"/><rect x="1060" y="646" width="230" height="110" fill="#4A5A70" opacity="0.92"/></g><rect x="1060" y="264" width="10" height="492" fill="#4A5A70"/><text x="1180.0" y="680" font-size="17" font-weight="400" fill="#FFFFFF" text-anchor="middle"><tspan x="1180.0" dy="0">aprender, comunicarse,</tspan><tspan x="1180.0" dy="22">moverse, convivir…</tspan><tspan x="1180.0" dy="22">como sus compañeros</tspan></text><line x1="1302" y1="510.0" x2="1342" y2="510.0" stroke="#5F6B7A" stroke-width="3" marker-end="url(#pz-ar)"/><rect x="1352" y="400.0" width="200" height="220" rx="10" fill="#ecf7ef" stroke="#0f7a3d" stroke-width="2"/><text x="1452" y="440.0" font-size="18" font-weight="700" fill="#0f7a3d" text-anchor="middle"><tspan x="1452" dy="0">Cuando el</tspan><tspan x="1452" dy="22">puente funciona</tspan></text><text x="1452" y="510.0" font-size="17" font-weight="500" fill="#1F2933" text-anchor="middle"><tspan x="1452" dy="0">el alumno</tspan><tspan x="1452" dy="23">participa, aprende</tspan><tspan x="1452" dy="23">y se siente bien</tspan><tspan x="1452" dy="23">en la escuela</tspan></text><line x1="100" y1="800" x2="220" y2="800" stroke="#0f7a3d" stroke-width="3" marker-end="url(#pz-ar)"/><text x="230" y="806" font-size="17" font-weight="600" fill="#0f7a3d" text-anchor="start"><tspan x="230" dy="0">el alumno aprende y avanza</tspan></text><line x1="1200" y1="800" x2="1060" y2="800" stroke="#4A5A70" stroke-width="3" marker-end="url(#pz-ar)"/><text x="1048" y="796" font-size="17" font-weight="600" fill="#4A5A70" text-anchor="end"><tspan x="1048" dy="0">el entorno se hace más accesible (menos discapacitante)</tspan></text><text x="1048" y="818" font-size="16" font-weight="400" fill="#4A5A70" text-anchor="end"><tspan x="1048" dy="0">cuando se reducen o eliminan las barreras</tspan></text><rect x="80" y="840" width="1440" height="80" rx="10" fill="#F3F5F8"/><text x="110" y="873" font-size="18" font-weight="600" fill="#1F2933" text-anchor="start"><tspan x="110" dy="0">La distancia no es igual en todos los ámbitos: cada uno necesita su propio tramo de puente.</tspan></text><text x="110" y="900" font-size="18" font-weight="400" fill="#5F6B7A" text-anchor="start"><tspan x="110" dy="0">Cuando el alumno avanza o el entorno se ajusta, la distancia se acorta y el apoyo necesario disminuye.</tspan></text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowOTAyMjkzMi0wZmZkLTRiMmQtYWJhNi1iZTg4NTU5Y2YzY2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOlNMAw2oR5wTbM86TghoPoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0Y2NkM2IxMi1lYTMwLTQzODMtYWQ1My01ZGYzODYzZDZmNjdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonfW5uyZe9+nsFiEajAaE3wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggUGpKP35Emz4UPKYt/wjuDHrsL6vNFQb1BKu57W92WzukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHSfX0GqR/W+qyZhvK+HFV8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMMo4/fBINxvjWMYfMeZGgWpC/QS6/sJfpcuqRKcStBZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVz+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA5MDIyOTMyLTBmZmQtNGIyZC1hYmE2LWJlODg1NTljZjNjYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRkNjFmNWZjLTIzYjMtNDA4Zi1hNDJkLTc4MmYwZjJkYzQ1OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBQako/fkSbPhQ8pi3/CO4Meuwvq80VBvUEq7ntb3ZbO6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxvULWCmSb11Yiq1+6h21ZmrC+bvuZ/AwXTs5pky/QsqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggydf/7f3NDT4IscRH76hRdS+IkTrq3Ko/PMHJ8E70gq90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIzuWsKh078neVPMp5gazDjBaj5Y1TDbJhSUV3Nn00AF4Wmyr4J3RZcwbX60TrXSVydE1/JMtzIxPawXMNgBzC4=</c2pa:manifest></metadata></svg></button>
+<span class="puente-cap">Toca la imagen para ampliarla</span>
+<div class="pz-ov" id="pzov" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><span class="pz-hint">Desliza hacia los lados o gira el móvil para verla entera.</span><button type="button" class="pz-x" id="pzx" aria-label="Cerrar">✕</button><div class="pz-in" id="pzin"></div></div>
+
+
+</div>
+<div class="pane" data-pane="modelos">
+<h2>Por qué hablamos de «modelos de apoyo»</h2>
+<p>En la normativa vigente en 2026, las opciones que aquí se comparan corresponden a dos modalidades de escolarización, la ordinaria y la de educación especial. En esta aplicación se tratan como modelos de apoyo porque cada uno es un dispositivo previsto desde su diseño, con una configuración de recursos más o menos estable y predeterminada. Se entiende aquí que se pueden diferenciar en variables como el grado de especialización, la intensidad y la extensión de la atención educativa que pueden dar, además de en los recursos que ofrece cada una y en su modo de organizarlos.</p>
+
+<h2>Los cuatro modelos forman un continuo</h2>
+<p>Se ordenan de menor a mayor intensidad del apoyo que ofrecen:</p>
+<ol>
+<li>Ordinaria con apoyos (PT y AL).</li>
+<li>Apoyo extenso y especializado (sólo para alumnado con TEA).</li>
+<li>Unidad de educación especial en centro ordinario.</li>
+<li>Centro específico de educación especial.</li>
+</ol>
+<p>Para una alumna o un alumno con necesidades educativas especiales, el punto de partida es siempre la ordinaria con apoyos. Sólo se avanza en el continuo cuando el <b>mapa de apoyos estimado</b> resulta en unas <i>necesidades de apoyo</i> que la ordinaria con apoyos no puede dar: un apoyo más intenso, durante más tiempo de la jornada, en más contextos o más especializado. Cada paso hacia un modelo de apoyo más restrictivo se justificaría por un límite de la oferta del sistema, no por un nivel que la alumna o el alumno no alcanza.</p>
+<p>Esta lógica de decisión pretende ayudar a alejar nuestro razonamiento psicopedagógico, en la medida de lo posible, de la idea de que es el alumno quien no alcanza un nivel suficientemente bueno para permanecer en el entorno más ordinario de los disponibles. Más bien al contrario, intenta ayudar a acercarnos a entender que es el entorno el que no proporciona los apoyos que el alumno necesita para aprender, participar y sentirse bien (estar incluido) en un entorno ordinario.</p>
+<p>Por la misma razón, el entorno cuenta. Un entorno es más inclusivo cuando puede sostener funcionamientos más limitados porque el centro ha hecho un trabajo de eliminación o minimización de barreras. Aquí se toma la noción de barreras para la inclusión de Booth y Ainscow.</p><p>Por eso la aplicación te pide que, después de valorar el <i>funcionamiento del alumno</i> y sus <i>necesidades de apoyo</i>, valores las <i>barreras del entorno</i>; concretamente, qué efecto tendría minimizar o eliminar barreras en las <i>necesidades de apoyo</i> del alumno en el momento actual. La razón es que cuantas más barreras ajustables quedan sin ajustar, más sube la intensidad de sus <i>necesidades de apoyo</i> y más restrictivo es el modelo de apoyo que las cubre.</p><p>La distancia entre el modelo con el entorno actual y el modelo con las barreras ajustadas aparece en la aplicación como el <i>margen de inclusión que depende del centro</i>.</p>
+
+<h2>Etapas</h2>
+<p>Cada modelo de apoyo se puede analizar en Infantil y en Primaria.</p>
+
+
+</div>
+<div class="pane" data-pane="uso">
+<h2>Cómo se usa</h2>
+<div class="acc"><details name="uso"><summary>1. Etapa educativa</summary><div>Elige Infantil o Primaria. Al cambiar de etapa cambia la oferta de apoyos de cada modelo y lo que, teóricamente, se espera de sus iguales a esa edad, pero no el perfil <i>funcionamiento del alumno</i> que tú hayas «ecualizado». Indica también si la alumna o el alumno tiene TEA, puesto que el apoyo extenso y especializado sólo es posible para alumnado con TEA. Si no tiene un TEA, el siguiente modelo de apoyo que la Administración educativa tiene previsto es la unidad de educación especial en centro ordinario.</div></details>
+<details name="uso"><summary>2. Hipótesis de partida</summary><div>Elige el modelo de apoyo que consideras más ajustado según tu razonamiento psicopedagógico (hipótesis principal) y, si dudas entre dos, un segundo modelo como hipótesis de contraste. Con el botón «Cargar la oferta de la hipótesis principal (líneas rojas en los ecualizadores)», los dos ecualizadores toman su configuración de partida, que queda marcada con una línea roja en cada mando de ecualización: en el primero verás el <i>funcionamiento del alumno</i> con el que mejor encaja esa oferta, y en el segundo ecualizador verás los apoyos que ofrece ese modelo. De esta manera tienes una referencia visible mientras ajustas manualmente los dos ecualizadores. El botón «Ocultar líneas rojas» las quita o las vuelve a mostrar.</div></details>
+<details name="uso"><summary>3. Ecualizador del alumno</summary><div>Describe primero su funcionamiento actual en nueve indicadores agrupados en los tres dominios de inclusión: <b>aprendizaje</b>, <b>participación</b> y <b>bienestar</b>. Es la base de conocimiento relativa al alumno desde la que comienza tu razonamiento psicopedagógico. Toca una columna para ver la descripción escrita de sus cuatro niveles y elige la que mejor describa lo que hace hoy, en su contexto habitual, la alumna o el alumno sobre el que estás trabajando: puedes deslizar su mando de ecualización o tocar directamente la descripción del nivel entre uno de los que aparecen más abajo. El nivel 1 es el funcionamiento más limitado y el 4 el más autónomo.</div></details>
+<details name="uso"><summary>4. Ecualizador de las necesidades de apoyo</summary><div>Estima ahora el apoyo que necesita en cada eje atendiendo a lo que necesita del <i>adulto de referencia</i>, <i>respuesta a la conducta</i>, <i>estructuración</i>, <i>ajustes curriculares</i>, <i>necesidades físicas</i>, <i>comunicación</i> y <i>mediación para participar con iguales</i>. El <i>nivel 1</i> es el apoyo que ya da la ordinaria con apoyos; cada nivel más añade intensidad, extensión y/o especialización. Además, en este ecualizador indicarás lo que puede asumir la alumna o el alumno en dos ejes de exigencia, la <i>presencia en el grupo ordinario</i> y la <i>exigencia de autonomía</i>. Gradúa cada eje según lo que ves hoy en su centro, con las barreras que haya: las que se podrían ajustar y no se ajustan las marcarás aparte, en el paso siguiente.<p style="margin:8px 0 0">Si activas la casilla «Vincular alumno y necesidades de apoyo», al mover un indicador del <i>funcionamiento del alumno</i> verás que se mueve algún eje vinculado en el ecualizador de <i>necesidades de apoyo</i>: se moverá en sentido contrario en los ejes de apoyo (cuanto más se aleja su funcionamiento del de sus iguales, más apoyo hace falta para cubrir esa distancia) y en el mismo sentido en los 2 ejes de exigencia. Puedes ajustar cualquier eje a mano cuando tu juicio profesional te lo pida. Es decir, si los vinculas, la aplicación te da un punto de referencia sobre cómo se relacionan el <i>funcionamiento del alumno</i> y su <i>necesidad de apoyo</i>, pero ese punto de referencia sólo es eso, una correspondencia teórica a priori, no una regla fija.</p></div></details>
+<details name="uso"><summary>5. Efecto de las barreras del entorno</summary><div>Hasta ahora has ecualizado el funcionamiento del alumno y has ecualizado sus necesidades de apoyo. Esto es importante, pero hay que entender que la distancia entre una cosa y otra depende de las barreras del entorno, de las que hay, de las que no hay, y de las que eventualmente pudieran eliminarse o minimizarse.<p style="margin:8px 0 0">En este paso hay que introducir el efecto de las barreras del entorno en tu proceso de razonamiento. Considera sólo las barreras que pueden eliminarse o minimizarse con ajustes razonables curriculares, organizativos o metodológicos.</p><p style="margin:8px 0 0">Identificar y nombrar las barreras específicas que son relevantes forma parte de tu razonamiento psicopedagógico, por eso la aplicación no te pide que las especifiques.</p><p style="margin:8px 0 0">Aquí sólo indicas, para cada eje de <i>necesidad de apoyo</i>, cuánto bajaría su necesidad de apoyo en caso de que las barreras que podrían eliminarse o minimizarse, de hecho, se minimizasen o eliminasen.</p><p style="margin:8px 0 0">Si no hay barreras que afecten a este eje de necesidad, entonces deja el 0. Pasa el ratón o toca cada botón para ver qué significa.</p></div></details>
+<details name="uso"><summary>6. Resultado</summary><div>Aquí verás 3 cosas: el modelo más inclusivo que cubre sus necesidades de apoyo, el mapa de apoyos estimado y el continuo de los cuatro modelos. El cursor parte siempre de la ordinaria con apoyos y sólo avanza hacia la derecha cuando algún apoyo del <i>mapa estimado de apoyos</i> no se puede cubrir en ella.<ul><li><b>Cursores:</b> el cursor que aparece relleno marca el modelo con el entorno actual y el que aparece discontinuo, el modelo con las barreras ajustadas. El tramo rayado entre los dos es el <i>margen de inclusión que depende del centro</i>. Si no has marcado barreras, o si las que has marcado no cambian el modelo, verás un solo cursor: «Entorno actual y ajustado». Cada cursor se detiene en el modelo más inclusivo cuya oferta incluye los apoyos del mapa estimado. Si en ese modelo 1 o 2 ejes quedan a un nivel, el cursor queda en una zona de incertidumbre calificada como «según centro»: que las necesidades de apoyo del alumno queden cubiertas en ese modelo de apoyo dependerá, probablemente, de la dotación y el funcionamiento del centro concreto. Si son 3 o más ejes los que quedan a un nivel, avanza un tramo completo y se para en el siguiente modelo de apoyo, porque varios desajustes pequeños a la vez, probablemente, no podrán ser atendidos con garantías en el modelo anterior.</li><li><b>Mapa de apoyos estimado:</b> recoge varias cosas,<ol type="a" style="margin:4px 0"><li>el apoyo que necesita conforme a lo que has indicado en cada eje,</li><li>lo que ofrece cada modelo,</li><li>si el apoyo cabe en él (✓ cubre, ≈ según centro, ✕ no cubre),</li><li>el modelo más inclusivo que cubre sus necesidades de apoyo.</li></ol>Los símbolos se calculan con el entorno actual. Si las barreras cambian un eje, lleva una marca ámbar a la izquierda y, junto al nivel que necesita, verás entre paréntesis el nivel con las barreras ajustadas.<p style="margin:6px 0 0">El recuadro continuo marca el modelo con el entorno actual. El discontinuo marca el modelo con las barreras ajustadas.</p></li><li><b>Por qué no cubre la ordinaria con apoyos</b>: la ordinaria con apoyos se contrasta siempre, aunque tu hipótesis sea otra. Esta lógica responde a entender que cada avance del cursor hacia un modelo menos inclusivo se explica y se justifica por lo que la oferta del modelo anterior no prevé, nunca por lo que le falta a la alumna o al alumno.</li></ul></div></details>
+<details name="uso"><summary>7. Informe del análisis</summary><div>Se redacta automáticamente con cada ajuste que hagas. Incluye un apartado de barreras del entorno: en qué ejes suben la <i>necesidad de apoyo</i>, cuántos niveles, y qué modelo la cubre con el entorno actual y con las barreras ajustadas. Puedes añadir tus observaciones (fuentes de información, matices del perfil, acuerdos con el centro o la familia…) y usar «Copiar informe» para pegarlo en tus documentos. Es importante que no escribas datos que identifiquen al alumno o a su familia, porque la aplicación no está pensada para cumplir las exigencias de ninguna norma de protección de datos de carácter personal.</div></details></div>
+</div>
+<div class="pane" data-pane="cuenta">
+<div class="nota">
+<h2>Para tener en cuenta</h2>
+<p>La oferta de apoyos de partida de cada modelo es sólo una propuesta orientativa. Como sabemos en la red de orientación, no existen criterios claros, ni inequívocos ni totalmente predecibles, para ninguno de los modelos de apoyo existentes ni, por tanto, para ninguna de las modalidades de escolarización que prevé la normativa vigente. Por eso es importante destacar que la aplicación orienta el análisis, pero la decisión es siempre un juicio profesional que integra información compleja de distintas fuentes y que nunca puede reducirse a lo que se concluya con esta aplicación.</p>
+</div>
+
+<div class="opbox"><span>Esta aplicación está en fase de pruebas. Para mejorarla, te pedimos tu opinión.</span><a class="opr" href="https://docs.google.com/forms/d/e/1FAIpQLScPjLpbHrum5VX4d47YquWFE_YpUjgIbswzcSCkbKCBAWzYyw/viewform" target="_blank" rel="noopener">Enviar mi opinión <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+</section>
+
+<section class="screen " data-screen="etapa">
+<div class="in stack1"><h2>1. Etapa educativa</h2>
+<div class="seg" id="stage" role="group" aria-label="Etapa"><button data-st="inf">Educación Infantil</button><button data-st="pri">Educación Primaria</button></div>
+<span style="font-weight:600">¿Tiene TEA?</span><div class="seg" id="teasel" role="group" aria-label="¿Tiene TEA?"><button data-tea="si">Sí</button><button data-tea="no">No</button><button data-tea="nd">Sin indicar</button></div>
+<span style="color:var(--mute);font-size:14px">En función de la etapa cambia la oferta de apoyos de cada modelo y lo que se espera de sus iguales a esa edad. El perfil del alumno que hayas ecualizado no cambia.</span><p class="msg" aria-live="polite"></p></div>
+</section>
+
+<section class="screen " data-screen="hipotesis">
+<div class="in stack1"><h2>2. Hipótesis de partida</h2>
+<p class="hipn">Elige el modelo de apoyo que, según tu razonamiento psicopedagógico, puede dar respuesta a las necesidades de la alumna o el alumno: es tu hipótesis principal. Si dudas entre dos, añade el segundo como hipótesis de contraste (por ejemplo, apoyo extenso y especializado y unidad de educación especial). La ordinaria con apoyos se contrasta siempre en el resultado, porque es la premisa del modelo.</p>
+<span class="hipl">Hipótesis principal</span><div class="seg" id="pick" role="group" aria-label="Hipótesis principal"></div>
+<span class="hipl">Hipótesis de contraste</span><div class="seg" id="pick2" role="group" aria-label="Hipótesis de contraste"></div>
+<span style="color:var(--mute);font-size:14px">Cambia sólo la oferta que se muestra como referencia; lo que hayas ajustado se mantiene.</span>
+<button class="btn" id="ld">Cargar la oferta de la hipótesis principal (líneas rojas en los ecualizadores)</button>
+<button class="btn" id="gt" aria-pressed="true">Ocultar líneas rojas</button><p class="msg" aria-live="polite"></p></div>
+</section>
+
+<section class="screen " data-screen="alumno">
+<div class="in"><div class="ph"><h2>3. Ecualizador del alumno</h2></div>
+<div class="pills" role="group" aria-label="Dominio" data-p="alumno"></div>
+<p class="psub guia">Funcionamiento actual en su contexto habitual: la base desde la que se estiman los apoyos.</p>
+<div class="eq"><div><div class="groups" id="stu"></div><p class="msg" aria-live="polite"></p><label class="chk"><input type="checkbox" class="lkc"> Vincular alumno y necesidades de apoyo</label></div>
+<div class="desc" id="sdesc"></div></div></div>
+</section>
+
+<section class="screen " data-screen="apoyos">
+<div class="in"><div class="ph"><h2>4. Ecualizador de las necesidades de apoyo</h2></div>
+<div class="pills" role="group" aria-label="Dominio" data-p="apoyos"></div>
+<p class="psub guia">Apoyo que necesita para aprender y participar como sus iguales de la misma edad sin discapacidad. El nivel 1 es lo que ya da la ordinaria con apoyos. Gradúa cada eje según lo que ves hoy en su centro. Las barreras que se podrían ajustar y no se ajustan las marcas aparte, en el bloque de barreras.</p>
+<div class="eq"><div><div class="groups" id="env"></div>
+<p class="msg" aria-live="polite"></p>
+<div class="ph" style="margin-bottom:8px"><label class="chk"><input type="checkbox" class="lkc"> Vincular alumno y necesidades de apoyo</label><span style="font-size:14px;color:var(--mute)">Línea roja: oferta de apoyos de <b id="refn"></b></span></div>
+<div class="legend"><span style="--k:var(--co)">Ecualización actual</span><span class="ol">Oferta de apoyos de la hipótesis principal</span></div>
+</div><div class="desc" id="edesc"></div></div></div>
+</section>
+
+<section class="screen " data-screen="barreras">
+<div class="in barb"><h2>5. Efecto de las barreras del entorno</h2><div class="pills" role="group" aria-label="Apartados"><button data-go="barreras-que">Qué indicar</button><button data-go="barreras-ejes">Ejes</button></div><div class="pane" data-pane="que">
+
+<p class="bm2">Hasta ahora has ecualizado el funcionamiento del alumno y has ecualizado sus necesidades de apoyo. Esto es importante, pero hay que entender que la distancia entre una cosa y otra depende de las barreras del entorno, de las que hay, de las que no hay, y de las que eventualmente pudieran eliminarse o minimizarse.</p>
+<p class="bm2">En este paso hay que introducir el efecto de las barreras del entorno en tu proceso de razonamiento. Considera sólo las barreras que pueden eliminarse o minimizarse con ajustes razonables curriculares, organizativos o metodológicos.</p>
+<p class="bm2">Identificar y nombrar las barreras específicas que son relevantes forma parte de tu razonamiento psicopedagógico, por eso la aplicación no te pide que las especifiques.</p>
+<p class="bm2">Aquí sólo indicas, para cada eje de <i>necesidad de apoyo</i>, cuánto bajaría su necesidad de apoyo en caso de que las barreras que podrían eliminarse o minimizarse, de hecho, se minimizasen o eliminasen.</p>
+<p class="bm2">Si no hay barreras que afecten a este eje de necesidad, entonces deja el 0. Pasa el ratón o toca cada botón para ver qué significa.</p>
+
+</div>
+<div class="pane" data-pane="ejes">
+<div id="bars"></div>
+</div>
+</div>
+</section>
+
+<section class="screen " data-screen="resultado">
+<div class="in res"><div class="pills" role="group" aria-label="Apartados"><button data-go="resultado-modelo">Modelo de apoyos resultante</button><button data-go="resultado-mapa">Mapa de apoyos estimado</button><button data-go="resultado-limites">Límites</button><button data-go="resultado-calculo">Cómo se calcula</button></div><div class="pane" data-pane="modelo">
+
+<p style="margin:0 0 6px;font-weight:600;color:var(--mute)">Resultado: mapa de apoyos estimado y modelo que puede darlo</p>
+<h2 class="verd" id="verd"></h2>
+<p class="vsub" id="vsub"></p>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<p class="arrow"><span><span aria-hidden="true">←</span> Menos intensidad, extensión y especialización del apoyo</span><span>Más intensidad, extensión y especialización del apoyo <span aria-hidden="true">→</span></span></p>
+<p class="leg2"><span><i class="n"></i>Con el entorno actual</span><span><i class="a"></i>Con las barreras ajustadas</span><span><i class="g"></i>Margen de inclusión que depende del centro</span></p>
+<p class="vsub" style="margin:12px 0 0;font-size:13px">La oferta de partida de cada modelo es una propuesta para validar en el equipo.</p>
+<div class="opbox"><span>Esta aplicación está en fase de pruebas. Para mejorarla, te pedimos tu opinión.</span><a class="opr" href="https://docs.google.com/forms/d/e/1FAIpQLScPjLpbHrum5VX4d47YquWFE_YpUjgIbswzcSCkbKCBAWzYyw/viewform" target="_blank" rel="noopener">Enviar mi opinión <span aria-hidden="true">↗</span></a></div>
+
+</div>
+<div class="pane" data-pane="mapa">
+<h3 class="ph3">Mapa de apoyos estimado</h3>
+<div class="scroll"><table class="mx" id="plan"></table></div>
+<p class="mxl"><span><b class="k ok">✓</b>Cubre</span><span><b class="k dep">≈</b>Según centro (a un nivel)</span><span><b class="k no">✕</b>No cubre</span></p><p class="vsub" style="margin:6px 0 0;font-size:13px">Cada fila es un eje del <b>mapa de apoyos estimado</b> y cada columna, un modelo de apoyo, de más a menos inclusivo.</p><p class="vsub" style="margin:6px 0 0;font-size:13px">El número pequeño es el nivel de apoyo que ofrece cada modelo de apoyo; toca o pon el cursor del ratón en un número para leer su descripción.</p><p class="vsub" style="margin:6px 0 0;font-size:13px">La columna «Necesita» muestra el nivel de <i>necesidad de apoyo</i> que has indicado dado el entorno actual. Si esa necesidad ha cambiado al ajustar por el efecto de las barreras, entonces verás que el eje lleva una marca ámbar a la izquierda, y verás, también, que entre paréntesis aparece el nivel de <i>necesidad de apoyo</i> que requeriría con las barreras ajustadas.</p><p class="vsub" style="margin:6px 0 0;font-size:13px">Los símbolos ✓ ≈ ✕ se calculan con el entorno actual. El recuadro verde continuo marca el modelo más inclusivo que cubre sus necesidades de apoyo con el entorno actual; el discontinuo, con las barreras ajustadas.</p>
+
+</div>
+<div class="pane" data-pane="limites">
+<div id="lims"></div>
+</div>
+<div class="pane" data-pane="calculo">
+<h2>Cómo se calcula</h2><div class="acc"><details name="calc"><summary>Qué se compara</summary><div><p>El cálculo usa el ecualizador de las <i>necesidades de apoyo</i> y el bloque de <i>barreras del entorno</i>. El ecualizador del <i>funcionamiento del alumno</i> es sólo la base desde la que se estiman esas necesidades.</p></div></details>
+<details name="calc"><summary>Punto de partida del modelo</summary><div><p>Se parte siempre de la ordinaria con apoyos. Para cada eje se mira si el apoyo que necesita cabe en lo que ofrece la ordinaria con apoyos.</p></div></details>
+<details name="calc"><summary>Cómo se compara cada eje</summary><div><p>Hay dos tipos de ejes:</p>
+<ul>
+<li><b>Ejes de apoyo</b> (adulto de referencia, conducta, estructuración, ajustes curriculares, necesidades físicas, comunicación y mediación con iguales): ¿el modelo ofrece al menos el apoyo que necesita?</li>
+<li><b>Ejes de exigencia</b> (presencia en el grupo ordinario y autonomía): ¿el modelo le exige más de lo que puede asumir?</li>
+</ul>
+<p>Si el modelo llega con su dotación por defecto, entonces el apoyo que necesita el alumno <b>cabe</b> en ese modelo. Si el modelo se queda corto por 1 nivel, entonces lo que verás es que <b>cabe según centro</b> (un centro con buena dotación o buen funcionamiento, quizá, podría darlo). Si se queda corto por 2 niveles o más, entonces el apoyo que necesita <b>no cabe</b>.</p></div></details>
+<details name="calc"><summary>Cómo avanza el cursor</summary><div><ol><li>Para cada eje se busca el modelo más inclusivo del continuo que lo cubre o se queda a 1 nivel.</li><li>El cursor va hasta el más avanzado de esos modelos: lo mueve el eje más exigente de todos los ejes del ecualizador de <i>necesidades de apoyo</i>.</li><li>En ese modelo, si 1 o 2 ejes quedan a 1 nivel de distancia respecto a lo que el modelo ofrece por defecto, verás que el cursor queda en zona «según centro». Si hay 3 o más ejes del ecualizador de <i>necesidad de apoyo</i> que están a 1 nivel de distancia respecto a lo que ofrece ese modelo, entonces el cursor avanza un tramo. Esto es porque se entiende que, probablemente, varios añadidos pequeños juntos no podrán ser atendidos con garantías.</li></ol>
+<p>El resultado es el modelo más inclusivo que cubre sus necesidades de apoyo.</p></div></details>
+<details name="calc"><summary>Barreras del entorno</summary><div><p>El nivel que indicas en cada eje de <i>necesidad de apoyo</i> es el que puedes constatar a día de hoy, con las barreras presentes. En base a esas <i>necesidades de apoyo</i> constatables hoy es con lo que se calcula el modelo de apoyo más adecuado actualmente.</p><p>Sin embargo, puesto que la aplicación te pide que ajustes la necesidad de apoyo con el efecto de las barreras, a cada eje de <i>necesidad de apoyo</i> se le resta lo que has marcado en el bloque de barreras (en los ejes de exigencia, se le suma); una vez que has ajustado esto la aplicación repite el mismo cálculo.</p><p>Al ajustar las <i>necesidades de apoyo</i> por efecto de las barreras verás algunos botones en gris, inhabilitados. Esto es debido a que la aplicación <span class="tip" tabindex="0" data-h="1" data-tip="El nivel ajustado se obtiene restando lo que marcas en barreras. Si indicaste nivel 2 y marcas +2, el resultado sería 0, y ese nivel no existe. Por eso ese botón aparece desactivado. En los &lt;i&gt;ejes de exigencia&lt;/i&gt; pasa lo mismo, pero por arriba: no se puede pasar del 4."><i>no te permite</i></span> bajar del <i>nivel 1</i> ni subir más allá del <i>nivel 4</i>, y en <i>ajustes curriculares</i> se ha establecido como <span class="tip" tabindex="0" data-h="1" data-tip="Esto es porque la distancia curricular depende, sobre todo, de lo que el alumno ha aprendido, por tanto, una barrera metodológica tiene efecto, pero se asume como premisa que puede agrandar o disminuir la necesidad de apoyo parcialmente, quizá 1 nivel, pero no tanto como para modificar 2 niveles."><i>tope</i></span> 1 nivel arriba o abajo.</p></div></details>
+<details name="calc"><summary>Ejemplo (Primaria)</summary><div><p>Un alumno necesita un <i>adulto de referencia</i> y una <i>respuesta a la conducta</i> de nivel 3, y puede asumir una <i>presencia en el grupo ordinario</i> y una <i>autonomía</i> de nivel 2.</p>
+<ul>
+<li><b>Ordinaria con apoyos</b>: ofrece <i>adulto de referencia</i> de <i>nivel 1</i>; como requiere un <i>nivel 3</i>, entonces esa necesidad <b>no cabe</b> en este modelo.</li>
+<li><b>Apoyo extenso</b> (sólo para alumnado con TEA): ofrece <i>adulto de referencia</i> y <i>respuesta a la conducta</i> de nivel 2 y exige <i>presencia en el grupo ordinario</i> y <i>autonomía</i> de nivel 3. El cursor llega a este modelo de apoyo por el eje más exigente, pero como hay cuatro ejes a 1 nivel de distancia de lo que puede ofrecer este modelo, entonces el cursor avanza un tramo, por mera acumulación.</li>
+<li><b>Unidad de educación especial</b>: todos los apoyos que necesita el alumno <b>caben</b>, así es que el cursor se detiene aquí.</li>
+<li><b>Centro específico</b>: también los daría, pero con más restricción (menos inclusión) de la necesaria y menos presencia en el grupo ordinario de la que puede asumir, por eso el cursor no ha llegado hasta este modelo de apoyo.</li>
+<li><b>Con barreras ajustadas</b>: si valoras que las barreras del centro suben un nivel la <i>respuesta a la conducta</i> y bajan un nivel la <i>presencia en el grupo ordinario</i>, con las barreras ajustadas <i>respuesta a la conducta</i> quedaría en el <i>nivel 2</i> y <i>presencia en el grupo ordinario</i> en el <i>nivel 3</i>. En ese caso, si tiene TEA, el apoyo extenso cubriría <b>según centro</b> (porque <i>adulto de referencia</i> y <i>exigencia de autonomía</i> estarían a 1 nivel de la oferta por defecto de ese modelo de apoyo). Siendo así, el margen de inclusión iría de la unidad de educación especial al apoyo extenso.</li>
+</ul></div></details>
+<details name="calc"><summary>Alumnado sin TEA</summary><div><p>El apoyo extenso y especializado sólo es posible para alumnado con TEA. Si indicas que la alumna o el alumno no tiene TEA, el cursor salta ese modelo: el siguiente que la Administración educativa tiene previsto es la unidad de educación especial en centro ordinario. Si no indicas si el alumno tiene un TEA y el cursor se detiene en el apoyo extenso, la aplicación te avisará de que ese modelo es sólo para alumnado con TEA.</p></div></details>
+<details name="calc"><summary>Etapa</summary><div><p>El mismo modelo de apoyo no ofrece los mismos apoyos ni espera el mismo nivel de funcionamiento en Infantil que en Primaria. Por eso, con el mismo perfil de <i>funcionamiento</i> y <i>necesidad de apoyo</i>, si cambias de etapa el cursor puede pararse en otro sitio (en otro modelo de apoyo).</p></div></details>
+<details name="calc"><summary>Lectura por dominios</summary><div><p>En el mapa de apoyos estimado se indica a qué dominio de inclusión (<b>aprendizaje</b>, <b>participación</b> o <b>bienestar</b>) corresponde cada eje que no cabe en la ordinaria con apoyos. Si la ordinaria no es una de tus hipótesis, el informe sólo nombra esos dominios al explicar por qué no la cubre. Si lo es, entonces, añade además una lectura orientativa de ese patrón. En todo caso, esto es un apoyo para el razonamiento, no un criterio de decisión.</p></div></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen " data-screen="informe">
+<div class="in inf"><h2>Informe del análisis</h2>
+<p class="hint" style="margin-bottom:10px">Se actualiza solo con cada ajuste. Cópialo para pegarlo en tus documentos.</p>
+<div class="pills" role="group" aria-label="Apartados"><button data-go="informe-observaciones">Observaciones</button><button data-go="informe-texto">Informe</button></div><div class="pane" data-pane="observaciones">
+<label for="ob">Observaciones del orientador u orientadora</label>
+<textarea id="ob" placeholder="Fuentes de información, matices del perfil, acuerdos con el centro o la familia…"></textarea>
+</div>
+<div class="pane" data-pane="texto">
+<div class="tools"><button class="btn pri" id="cp">Copiar informe</button></div><textarea id="out" readonly aria-label="Texto del informe" style="position:absolute;left:-9999px;width:1px;height:1px"></textarea><div class="repo acc" id="rep"></div><div class="opbox"><span>Esta aplicación está en fase de pruebas. Para mejorarla, te pedimos tu opinión.</span><a class="opr" href="https://docs.google.com/forms/d/e/1FAIpQLScPjLpbHrum5VX4d47YquWFE_YpUjgIbswzcSCkbKCBAWzYyw/viewform" target="_blank" rel="noopener">Enviar mi opinión <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+</section>
+
+</main>
+<div class="bar"><button class="btn" id="prev"></button><button class="btn pri" id="next"></button></div>
+<div id="tipbox" role="tooltip" hidden></div>
+<script>
+{
+const STU=[
+{id:'A1',d:'A',sh:'Procesos',n:'Procesos cognitivos para el aprendizaje',ax:{inf:2,pri:3},p:['No se observa orientación consistente al entorno ni respuesta activa a sus estímulos.','Responde activamente a secuencias estimulares habituales y aprende sólo por asociación de estímulos y contingencias.','Aprende mediante procesos de orden inferior (T. de Bloom): reconocer, nombrar, localizar, identificar.','Comprende y aplica (T. de Bloom) conceptos básicos; puede acceder a aprendizajes conceptuales.']},
+{id:'A2',d:'A',sh:'Autonomía y metas',n:'Autonomía en la tarea y conducta dirigida a metas',ax:{inf:2,pri:2},p:['No inicia ni sostiene por sí mismo acciones con propósito; su actividad espontánea no se orienta a una meta.','Inicia por sí mismo algunas conductas con objetivo funcional; pero en las tareas específicas de aprendizaje pierde el sentido de la actividad y no la completa.','Completa por sí mismo secuencias de acción conocidas (p. ej., prepararse para el recreo) y tareas concretas de ciclo corto; en tareas nuevas o de varios pasos pierde el hilo.','Sigue consignas colectivas y organiza su actividad durante la jornada en la mayoría de rutinas, tanto estructuradas como poco estructuradas; o bien es totalmente autónomo en este aspecto.']},
+{id:'A3',d:'A',sh:'Anticipación',n:'Anticipación y estructura temporal',ax:{inf:2,pri:3},p:['No muestra conductas anticipatorias de ningún tipo, o sólo ante claves muy concretas y aisladas.','Anticipa el comienzo de rutinas muy habituales cuando percibe sus claves de inicio (un objeto, un lugar, un sonido), pero no sigue, o no percibe, el orden global de la jornada.','Sabe qué actividad viene después en las rutinas familiares de la jornada (antes-ahora-después), aunque le cuesta aceptar los cambios.','Anticipa toda la jornada y acepta cambios avisados; o bien no tiene problemas en este aspecto.']},
+{id:'P1',d:'P',sh:'Comunicación',n:'Comunicación',ax:{inf:2,pri:3},p:['Sin indicios de conexión social de base.','Conexión social suficiente para que pueda aprender alguna forma de comunicación básica (instrumental), mediante código oral, gestos o SAAC.','Se comunica con algún código comprensible para satisfacer deseos y necesidades con el adulto de referencia, aunque sea de forma ocasional. Puede no haber uso declarativo.','La comunicación se generaliza a varias personas y contextos; hay uso declarativo, o bien la comunicación no es un problema específico, aunque puede tener problemas en el lenguaje oral.']},
+{id:'P2',d:'P',sh:'Iguales',n:'Participación con iguales',ax:{inf:2,pri:2},p:['No se orienta hacia sus iguales: juega o permanece solo, o junto a ellos sin darse cuenta de su presencia. No responde cuando otros se le acercan, o los rechaza.','Muestra interés por sus iguales (los observa, juega cerca a lo mismo que ellos), pero no dirige conductas hacia ellos. Cuando otros se acercan, responde de forma parcial o se deja llevar.','Responde con claridad cuando otros se le acercan e inicia algunos intercambios, aunque son poco frecuentes, sobre todo para pedir, o con estrategias poco flexibles.','Inicia y responde de forma espontánea a sus iguales con intenciones variadas (compartir, mostrar, jugar), aunque la calidad de sus acercamientos pueda ser limitada; o no es un problema específico.']},
+{id:'P3',d:'P',sh:'Autonomía personal',n:'Autonomía personal (aseo, alimentación, movilidad)',p:['No realiza por sí mismo ningún paso, o casi ninguno, de la mayoría (o todas) de las rutinas de aseo, alimentación o desplazamiento.','Sólo realiza parte de los pasos o de las secuencias de sus rutinas de autocuidado.','Realiza por sí mismo el aseo o la alimentación o los desplazamientos, con algún paso que aún no resuelve o resuelve de forma irregular.','Autonomía en los hábitos propios de la edad.']},
+{id:'B1',d:'B',sh:'Vínculo',n:'Vínculo e intersubjetividad',ax:{inf:2,pri:2},p:['Conexión emocional con los adultos muy limitada o inexistente.','Vínculo estable y seguro con sólo un adulto de referencia muy habitual que le da seguridad en la escuela (existe intersubjetividad primaria).','Vínculos con varios adultos; intersubjetividad secundaria emergente.','Vínculos afectivos estables con adultos e iguales, aunque con habilidades sociales limitadas.']},
+{id:'B2',d:'B',sh:'Regulación',n:'Regulación emocional y conductual',ax:{inf:2,pri:2},p:['Desregulación frecuente e imprevisible, con conductas de riesgo para sí o para otros, y episodios prolongados de los que tarda en volver a la calma.','Desregulación previsible, ligada a desencadenantes identificables sin riesgos; los episodios son acotados y vuelve a la calma.','Episodios esporádicos y breves, de los que se recupera pronto.','Tono emocional de base regulado y positivo de manera predominante.']},
+{id:'B3',d:'B',sh:'Tolerancia',n:'Tolerancia a los entornos comunes',ax:{inf:2,pri:2},p:['Malestar elevado y sostenido en los entornos comunes que le impide permanecer en ellos, o que se prolonga más allá del periodo de adaptación.','Malestar limitado a un periodo lógico de adaptación.','Bienestar predominante en los entornos comunes, con momentos aislados de malestar que remiten.','Bienestar como tono emocional habitual en los entornos comunes.']}
+];
+const ENV=[
+{id:'ad',sg:'si necesita al adulto de referencia más tiempo del que se le puede dar sin desatender al grupo',g:'o',sh:'Adulto',n:'Adulto de referencia accesible',p:['Lo que necesita lo encuentra mayoritariamente en la intervención educativa ordinaria del tutor y resto de profesorado generalista. Aunque necesita profesional de apoyo específico, sólo lo necesita durante un tiempo limitado y sólo en algunos momentos o rutinas.','Necesita personal de apoyo presente en casi todas las rutinas estructuradas, y, en entornos poco estructurados (patio, p.ej.), se beneficia del apoyo compartido con otros pocos alumnos. En algunos momentos estructurados la intervención del tutor y/o resto de profesorado generalista es suficiente y efectiva.','Necesita, para todas las rutinas, contacto constante de docente especializado y personal no docente. No siempre lo necesita de manera individualizada, pues puede compartir ese apoyo con unos pocos alumnos. El profesorado generalista es eficaz de forma puntual y sólo en entornos poco estructurados (patio, p.ej.).','Necesita contacto y supervisión constantes de personal especializado, con atención individual continua, pudiendo necesitar a 2 adultos a la vez en algunas ocasiones. El profesorado generalista no es eficaz en ningún contexto.']},
+{id:'co',sg:'frecuencia e intensidad de las crisis, y si ceden con el plan de apoyo conductual',g:'o',sh:'Conducta',n:'Necesidad de respuesta a la conducta',p:['Lo que requiere lo encuentra en las medidas ordinarias de convivencia que pueden ser aplicadas por el equipo docente generalista.','Requiere apoyo de docente especializado y/o personal no docente en algunas rutinas con algún plan de actuación individualizado (p.ej.: espacio de regulación disponible o modificación de conducta).','Requiere supervisión en la mayoría de entornos, con algún plan de apoyo conductual para la prevención y la regulación cuando ocurren crisis (sin riesgo).','Requiere intervención de dos adultos a la vez para proporcionar contención ante crisis con riesgo que pueden ocurrir en cualquier momento (altamente impredecible); recursos de imposible provisión en un centro ordinario.']},
+{id:'et',sg:'si la desregulación aparece ligada a cambios, transiciones o imprevistos',g:'o',sh:'Estructura',n:'Estructuración y previsibilidad de la jornada',p:['Lo que necesita lo encuentra en la organización ordinaria del aula, con apoyos y anticipación sólo en algunas rutinas o actividades extraordinarias; funciona con las transiciones propias de la jornada ordinaria.','Necesita anticipación sistemática (p.ej.: con agenda individual) en casi todas las rutinas; aunque puede funcionar con las transiciones habituales entre aula de referencia, apoyo y entornos comunes, si se le anticipan.','Necesita espacios, tiempos y materiales estructurados en todas las rutinas, también en los entornos comunes. Necesita que haya pocas transiciones entre entornos y actividades, y que siempre sean anticipadas y acompañadas.','Necesita estructuración total y constante: necesita permanecer en el mismo espacio y con los mismos adultos en casi todas las rutinas, con una variación imprevista que esté reducida al mínimo posible.']},
+{id:'cu',sg:'progreso en los aprendizajes prioritarios con la adaptación disponible',g:'o',sh:'Currículo',n:'Ajustes curriculares',p:['Requiere ajustes curriculares significativos sólo en algunas áreas complementados con ajustes no significativos (metodología y/o instrumentos de evaluación, p.ej.).','Requiere adaptación significativa en la mayoría de áreas con referentes de cursos inferiores; el profesorado generalista es eficaz sólo en algunos de sus aprendizajes prioritarios.','Requiere adaptación altamente significativa en todas las áreas, con prioridad de aprendizajes funcionales que se pueden complementar con actividades compartidas puntuales con su grupo de edad.','Requiere currículo funcional orientado a aprendizajes evolutivos básicos; el profesorado generalista no es eficaz para sus aprendizajes prioritarios.']},
+{id:'fs',sg:'si las rutinas de autocuidado se atienden con el personal disponible sin interrumpir la jornada del grupo',g:'o',sh:'Físicas',n:'Apoyo a necesidades físicas',p:['Necesita supervisión general o ayuda puntual en alguna rutina por profesorado generalista.','Necesita ayuda física parcial (o total con previsión de progreso) en varias rutinas de autocuidado por personal no docente.','Necesita ayuda física (parcial o total) a diario en varias rutinas de autocuidado por personal no docente de posible provisión en un centro ordinario, sin necesidad de atención sanitaria ni fisioterapia.','Necesita atención sanitaria y/o fisioterapia durante la jornada y/o ayuda total en todas las rutinas de autocuidado; personal de imposible provisión en un centro ordinario.']},
+{id:'cm',sg:'si el sistema de comunicación se usa de forma consistente en todos los entornos y por todos los adultos',g:'o',sh:'Comunic.',n:'Apoyos a la comunicación',p:['Requiere entorno comunicativo ordinario con apoyos visuales y ajustes del lenguaje oral y el ambiente comunicativo; AL con frecuencia moderada.','Requiere un sistema aumentativo que complemente el lenguaje oral, de uso sencillo, que pueden usar adultos sin formación especializada; AL a diario.','Requiere inmersión en SAAC, en todas las rutinas estructuradas y en los entornos comunes, usado por todos los adultos que intervienen; con AL a diario.','Requiere entorno comunicativo adaptado en toda la jornada en inmersión en SAAC, con intervención especializada constante.']},
+{id:'md',g:'o',sh:'Mediación',n:'Mediación para participar con iguales',p:['Interactúa con iguales con la supervisión general que el adulto realiza sobre el grupo.','Necesita mediación planificada en algunos momentos: juegos dinamizados en el recreo, agrupamientos cooperativos, compañeros de referencia.','Necesita mediación diaria de un adulto que inicie y sostenga el intercambio con un grupo pequeño y estable de iguales, en los entornos comunes y en algunas sesiones.','Necesita un adulto que cree y sostenga cada intercambio con iguales, en grupos muy pequeños y en contextos muy controlados.']},
+{id:'cs',sg:'si el malestar en los tiempos con el grupo ordinario se mantiene o decrece cuando se ajusta la exposición (tiempo, tamaño del grupo, ruido)',g:'d',rs:1,sh:'Grupo ordinario',n:'Presencia en el grupo ordinario',p:['Se puede esperar que permanezca en un grupo muy reducido y en espacios tranquilos, sin tiempos compartidos con el grupo ordinario.','Se puede esperar que permanezca con su grupo de referencia sólo en actividades comunes poco estructuradas y en entornos comunes (patio, comedor, p. ej.).','Se puede esperar que permanezca en su grupo ordinario de referencia durante una parte limitada de la jornada, que incluye algunas sesiones lectivas estructuradas.','Se puede esperar que permanezca en el grupo ordinario en todas las rutinas de la jornada.']},
+{id:'au',sg:'si responde a lo que se espera que haga por sí mismo sin ayudas continuas',g:'d',sh:'Autonomía',n:'Exigencia de autonomía',p:['No se le puede pedir funcionamiento autónomo: un adulto inicia, sostiene y cierra cada actividad en todas las rutinas, con intervenciones individuales y presencia física constante.','Se le pueden pedir momentos breves de actividad propia dentro de rutinas muy conocidas, con un adulto a su lado que reconduce con frecuencia mediante consignas individuales.','Se le puede pedir que trabaje sin el adulto a su lado durante una parte limitada de la jornada, sólo en tareas conocidas y estructuradas, con alguna supervisión a distancia y ayudas individuales complementarias; las consignas colectivas necesitan ser repetidas de forma individual, y las rutinas nuevas o con cambios requieren un adulto cercano.','En términos generales, se le puede pedir lo mismo que a sus iguales: funcionar a partir de consignas colectivas durante la mayoría de la jornada, en rutinas estructuradas y poco estructuradas, con la supervisión general que el profesorado realiza sobre el grupo, aunque pueda requerir instigaciones o recordatorios individualizados complementarios.']}
+];
+const LINK={A1:[['cu',-1]],A2:[['au',1]],A3:[['et',-1]],P1:[['cm',-1]],P2:[['md',-1]],P3:[['fs',-1]],B1:[['ad',-1]],B2:[['co',-1]],B3:[['cs',1]]};
+const DRV={};Object.entries(LINK).forEach(([s,l])=>l.forEach(([e,g])=>(DRV[e]=DRV[e]||[]).push([s,g])));
+const MODS=[
+{k:'ord',n:'Ordinaria con apoyos',t:'ordinaria con apoyos',s:{A1:4,A2:4,A3:4,P1:4,P2:4,P3:4,B1:3,B2:3,B3:3},rs:{P2:[3,4]},si:{A1:4,A2:4,A3:4,P1:4,P2:4,P3:4,B1:4,B2:3,B3:3},rsi:{P2:[3,4]},e:{ad:1,co:1,et:1,cu:1,fs:1,cm:1,md:1,cs:4,au:4},ei:{ad:1,co:1,et:1,cu:1,fs:1,cm:1,md:2,cs:4,au:4}},
+{k:'tea',n:'Apoyo extenso y especializado (sólo alumnado con TEA)',t:'apoyo extenso y especializado (sólo alumnado con TEA)',s:{A1:3,A2:3,A3:3,P1:3,P2:3,P3:4,B1:3,B2:3,B3:3},rs:{P2:[2,3]},si:{A1:3,A2:3,A3:3,P1:3,P2:3,P3:2,B1:2,B2:2,B3:3},rsi:{A3:[2,3],P1:[2,3],P2:[2,3]},e:{ad:2,co:2,et:3,cu:2,fs:1,cm:2,md:2,cs:3,au:3},ei:{ad:2,co:2,et:2,cu:2,fs:2,cm:2,md:3,cs:3,au:3}},
+{k:'uee',n:'Unidad de educación especial',t:'unidad de educación especial',s:{A1:2,A2:2,A3:3,P1:3,P2:2,P3:2,B1:2,B2:2,B3:2},rs:{A3:[2,3],P1:[2,3]},si:{A1:2,A2:2,A3:2,P1:2,P2:2,P3:2,B1:2,B2:2,B3:2},e:{ad:3,co:3,et:3,cu:3,fs:3,cm:3,md:3,cs:2,au:2},ei:{ad:3,co:3,et:3,cu:3,fs:3,cm:3,md:3,cs:2,au:2}},
+{k:'cee',n:'Centro específico de educación especial',t:'centro específico',s:{A1:2,A2:1,A3:2,P1:2,P2:1,P3:1,B1:1,B2:1,B3:1},e:{ad:4,co:4,et:4,cu:4,fs:4,cm:4,md:4,cs:1,au:1}}
+];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const E=m=>(S.stage==='inf'&&m.ei)?m.ei:m.e;
+const joinO=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' o '+a[a.length-1];
+const rngS=(m,id)=>{const r=(S.stage==='inf'?m.rsi:m.rs)||{};const v=Sv(m)[id];return r[id]||[v,v]};
+const rcls=([lo,hi],l)=>lo===hi?(l===lo?'gh2':''):l===hi?'rt':l===lo?'rb':(l>lo&&l<hi?'rm':'');
+const Sv=m=>{if(S.stage!=='inf')return m.s;if(m.si)return m.si;const o={...m.s};['A1','A3','P1'].forEach(k=>o[k]=Math.max(1,o[k]-1));return o};
+const anx=(x,l)=>{const a=x.ax||{},t=[];if(a.inf===l)t.push('Infantil');if(a.pri===l)t.push('Primaria');return t.length?'<small>Perfil de funcionamiento de referencia ('+t.join(' y ')+')</small>':''};
+const DOMN={A:'aprendizaje',P:'participación',B:'bienestar'};
+const DOM={};ENV.forEach(a=>{DOM[a.id]=['A','P','B'].filter(d=>(DRV[a.id]||[]).some(([s])=>STU.find(x=>x.id===s).d===d))});
+const joinY=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const domsOf=ax=>['A','P','B'].filter(d=>ax.some(a=>DOM[a.id].includes(d)));
+const axD=a=>lc(a.n)+' ('+DOM[a.id].map(d=>DOMN[d]).join(' y ')+')';
+function why(r){const bad=[...r.no,...r.dep],dd=domsOf(bad),ok=['A','P','B'].filter(d=>!dd.includes(d)).map(d=>DOMN[d]);
+ const okT=ok.length?'; '+joinY(ok)+(ok.length>1?' quedan cubiertos':' queda cubierto'):'; ningún dominio queda cubierto';
+ const dn=joinY(dd.map(d=>DOMN[d]));
+ if(r.no.length){let s='No cubre por distancia (dos niveles o más) en '+r.no.map(axD).join(', ');if(r.dep.length>MAXDEP)s+=', y además por acumulación en '+r.dep.length+' ejes a un nivel';return {k:'no',dd,txt:s+'. Dominios afectados: '+dn+okT+'.'}}
+ if(r.dep.length>MAXDEP)return {k:'acc',dd,txt:'No cubre por acumulación en '+r.dep.length+' ejes, de '+dn+okT+'. Ejes: '+r.dep.map(axD).join(', ')+'.'};
+ if(r.dep.length)return {k:'dep',dd,txt:'Según centro en '+r.dep.map(axD).join(', ')+okT+'.'};
+ return {k:'ok',dd,txt:'Cubre en los tres dominios.'}}
+function guess(dd){const L=S.e.cu===1,pb=dd.filter(d=>d!=='A');
+ if(L){if(!pb.length)return '';return 'el aprendizaje queda cubierto (no necesita adaptaciones curriculares significativas) y los ejes que no cubre se concentran en '+joinY(pb.map(d=>DOMN[d]))+', un patrón propio de un perfil de apoyo extenso y especializado (sólo posible para alumnado con TEA)'}
+ if(pb.length===2)return 'los ejes que no cubre afectan a los tres dominios, también al aprendizaje (necesita adaptaciones curriculares significativas)';
+ return 'el aprendizaje no queda cubierto (necesita adaptaciones curriculares significativas), un patrón más próximo a la unidad de educación especial'}
+const MODU={};
+const condOk=md=>md.cond!=='part'||S.v.P2>=2;
+function mDeltas(md,val){const op=md.o.find(o=>o[0]===val)||md.o[md.o.length-1];
+ if(op[2]===null)return {known:0,poss:md.o.filter(o=>o[2]!==null).map(o=>condOk(md)?o[2]:0),unk:true};
+ return {known:condOk(md)?op[2]:0,unk:false}}
+const clampD=x=>Math.max(-1,Math.min(1,x));
+const offerD=(a,c,d)=>clamp(a.g==='o'?c+d:c-d);
+function statC(a,v,c){if(a.g==='o')return v<=c?'ok':v===c+1?'dep':'no';const r=v>=c?'ok':v===c-1?'dep':'no';return a.rs&&r==='ok'&&c<v?'res':r}
+const limit=(a,m)=>{const v=S.e[a.id],c=E(m)[a.id],st=statC(a,v,c);return st==='dep'||(st==='ok'&&v===c)};
+function centre(m){const L=MODU[m.k];if(!L)return null;const sel=S.mod[m.k];const out={};
+ ENV.forEach(a=>{const fx=L.filter(md=>md.ax.includes(a.id));if(!fx.length)return;
+  let kn=0,lo=0,hi=0;const unk=[];fx.forEach(md=>{const r=mDeltas(md,sel[md.id]);kn+=r.known;lo+=r.known;hi+=r.known;if(r.unk){lo+=Math.min(...r.poss);hi+=Math.max(...r.poss);unk.push(md)}});
+  const d=clampD(kn),c=E(m)[a.id],v=S.e[a.id],lim=limit(a,m),base=statC(a,v,c);
+  const cc=lim?offerD(a,c,d):c,st=lim?statC(a,v,cc):base;
+  let pend=false;if(lim&&unk.length){const sts=new Set();for(let x=clampD(lo);x<=clampD(hi);x++)sts.add(statC(a,v,offerD(a,c,x)));pend=sts.size>1}
+  out[a.id]={d:lim?d:0,cc,st,base,lim,pend,unk,fx}});
+ return out}
+const labC={ok:'cubre en este centro',res:'cubre en este centro',dep:'cubre probable o según centro',no:'no cubre en este centro'};
+function cenRead(m){const C=centre(m);if(!C)return null;
+ const ks=Object.keys(C).filter(k=>C[k].lim),ch=ks.filter(k=>C[k].st!==C[k].base),pd=ks.filter(k=>C[k].pend);
+ const items=ks.filter(k=>ch.includes(k)||pd.includes(k)).map(k=>{const z=C[k];return `${envById(k).n}: ${lab[z.base].toLowerCase()} con la configuración de partida`+(z.st!==z.base?`; con lo conocido, ${labC[z.st]}`:'')+(z.pend?`; pendiente de ${z.unk.map(md=>lc(md.n)).join(' y ')} (Desconocido), punto de revisión.`:'.')});
+ const r=evalM(m);let dep=r.dep.length,no=r.no.length;ch.forEach(k=>{const z=C[k];if(z.base==='dep')dep--;if(z.base==='no')no--;if(z.st==='dep')dep++;if(z.st==='no')no++});
+ const acc=!no&&dep>MAXDEP;
+ const head=!ks.length?'Ningún eje modulable está en el límite: los moduladores no intervienen en este caso.':!items.length?'Los moduladores marcados no cambian la lectura de los ejes limítrofes.':(ch.some(k=>C[k].st==='no')||acc)?'En este centro hay ejes limítrofes que el dispositivo no cubre'+(acc?' (por acumulación: '+dep+' ejes a un nivel)':'')+': es un límite del recurso y adelanta la revisión. No cambia la modalidad de equilibrio.':(pd.length||ks.some(k=>C[k].st==='dep'))?'Lectura en este centro: queda algún eje por concretar; se mantiene el punto de revisión.':'Lectura en este centro: los ejes limítrofes quedan cubiertos.';
+ return {C,head,items}}
+const KEY='ecualizador-escolarizacion-v9';
+let VW='A';const inV=d=>VW==='T'||VW===d;
+let S={ghost:true,stage:'pri',v:{...MODS[2].s},e:{...MODS[2].e},link:true,ref:'uee',sS:'A1',sE:'cu',msg:'',moved:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v&&x.e){S=Object.assign(S,x,{msg:'',moved:[]});delete S.mod}}catch(e){}
+const save=()=>{try{const{msg,moved,...k}=S;localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}};
+const $=id=>document.getElementById(id);
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const lc=t=>/^.[A-ZÁÉÍÓÚ]/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
+const clamp=x=>Math.max(1,Math.min(4,x));
+const stuById=id=>STU.find(x=>x.id===id);
+const envById=id=>ENV.find(x=>x.id===id);
+const modBy=k=>MODS.find(m=>m.k===k);
+const descS=x=>x.p;
+function stat(a,m){const v=S.e[a.id],c=E(m)[a.id];
+ if(a.g==='o')return v<=c?'ok':v===c+1?'dep':'no';
+ const r=v>=c?'ok':v===c-1?'dep':'no';
+ return a.rs&&r==='ok'&&c<v?'res':r}
+function evalM(m){const r={ok:[],dep:[],no:[],res:[]};ENV.forEach(a=>r[stat(a,m)].push(a));return r}
+const MAXDEP=2;
+const level=r=>(r.no.length||r.dep.length>MAXDEP)?'no':r.dep.length?'dep':'ok';
+const lab={ok:'Cubre',dep:'Cubre probable o según centro',no:'No cubre',res:'Cubre pero es menos inclusiva'};
+function best(){const ev=MODS.map(m=>({m,r:evalM(m)}));let f=false;ev.forEach(e=>{const L=level(e.r);e.L=(L!=='no'&&f)?'res':L;if(L!=='no')f=true});return {ev,b:ev.find(e=>e.L!=='no')}}
+const refMod=()=>modBy(S.ref||'uee');
+const hyps=()=>[S.ref||'uee',S.ref2].filter((k,i,a)=>k&&a.indexOf(k)===i).map(modBy);
+const ordIn=()=>hyps().some(m=>m.k==='ord');
+const ordOnly=()=>{const h=hyps();return h.length===1&&h[0].k==='ord'};
+const SN={ord:'Ordinaria con apoyos',tea:'Apoyo extenso y especializado',uee:'Unidad de educación especial',cee:'Centro específico'};
+
+const MN={ord:'la ordinaria con apoyos',tea:'el apoyo extenso y especializado (sólo para alumnado con TEA)',uee:'la unidad de educación especial',cee:'el centro específico de educación especial'};
+const NORM={ord:'escolarización ordinaria',tea:'escolarización ordinaria',uee:'escolarización en educación especial en unidad de centro ordinario',cee:'escolarización en educación especial en centro específico'};
+const aM=k=>MN[k].replace(/^el /,'al ').replace(/^la /,'a la ').replace(/^/,'a ').replace(/^a al /,'al ').replace(/^a a la /,'a la ');
+const capF=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const DEF={ad:'Tiempo de la jornada y contextos en que necesita un adulto disponible para iniciar, sostener o reconducir su actividad, y grado de especialización de ese adulto.',
+co:'Intensidad de la respuesta que requiere su conducta para prevenir y regular las crisis: quién interviene, con qué plan y con cuántos adultos a la vez.',
+et:'Grado de organización de espacios, tiempos, materiales y transiciones que necesita para anticipar la jornada y mantenerse regulado.',
+cu:'Distancia entre los aprendizajes que puede abordar y el currículo de su curso, y tipo de adaptación que necesita para progresar.',
+fs:'Ayuda que necesita en actividades básicas de autonomía (aseo, alimentación, movilidad) y/o atención sanitaria y/o fisioterapia durante la jornada, y personal que la presta.',
+cm:'Sistemas, ajustes del entorno comunicativo e intervención especializada que necesita para comunicarse a lo largo de la jornada.',
+md:'Mediación del adulto que necesita para iniciar y sostener intercambios con iguales del grupo ordinario, y en qué agrupamientos y contextos.',
+cs:'Eje de exigencia. Parte de la jornada y tipo de actividades que puede compartir con su grupo de referencia ordinario.',
+au:'Eje de exigencia. Parte de la jornada y tipo de rutinas en que puede funcionar sin la guía continua de un adulto.'};
+const DEFS={A1:'Tipo de procesos con los que accede a los aprendizajes, conforme a la Taxonomía de Bloom: desde la respuesta a estímulos y la asociación hasta la comprensión y aplicación de conceptos.',
+A2:'Grado en que inicia, sostiene y completa por sí mismo una actividad con un propósito (¿lo hace por sí mismo/a, sin que el adulto lo arranque?).',
+A3:'Capacidad para anticipar lo que va a ocurrir en la jornada, integrar secuencias temporales y aceptar cambios (¿sabe qué va a pasar y lo integra?).',
+P1:'Uso de cualquier código (oral, gestual o SAAC) para relacionarse y expresarse, y su generalización a personas y contextos.',
+P2:'Cómo se orienta hacia sus iguales de edad y si inicia y responde intercambios recíprocos espontáneos con ellos en el recreo, el juego libre, el comedor y las actividades compartidas.',
+P3:'Parte de las rutinas de aseo, alimentación y desplazamiento que realiza por sí mismo, respecto a lo propio de su edad.',
+B1:'Calidad y amplitud de sus vínculos afectivos con adultos e iguales, y capacidad de compartir la experiencia interna con otros.',
+B2:'Frecuencia, previsibilidad, intensidad y duración de la desregulación, y tiempo que tarda en volver a la calma.',
+B3:'Bienestar o malestar que le genera permanecer en los entornos comunes del centro.'};
+const tipA=t=>' class="tip" tabindex="0" data-tip="'+esc(t)+'"';
+const fits={ok:'Cabe',res:'Cabe',dep:'Cabe según centro',no:'No cabe'};
+const fitC={ok:'ok',res:'ok',dep:'dep',no:'no'};
+const noTea=()=>S.tea==='no';
+const avail=m=>!(m.k==='tea'&&noTea());
+const TEAN='El apoyo extenso y especializado sólo es posible para alumnado con TEA; si no lo tiene, el siguiente modelo que la Administración educativa tiene previsto es la unidad de educación especial en centro ordinario.';
+const sgB=a=>a.g==='o'?1:-1;
+const maxB=a=>{const top=a.id==='cu'?1:2,v=S.e[a.id];return Math.max(0,Math.min(top,a.g==='o'?v-1:4-v))};
+const kB=a=>Math.min((S.b||{})[a.id]||0,maxB(a));
+const adjE=()=>{const o={...S.e};ENV.forEach(a=>{o[a.id]=S.e[a.id]-sgB(a)*kB(a)});return o};
+const movedB=()=>ENV.filter(a=>kB(a)>0);
+const atAdj=f=>{const s=S.e;S.e=adjE();try{return f()}finally{S.e=s}};
+const II=x=>'<i>'+x+'</i>',NAI='<i>necesidad de apoyo</i>',EXI='<i>exigencia que puede asumir</i>';
+function barSub(C,A){const mv=movedB();
+ if(C.k<0)return A.k>=0&&mv.length?'Con las barreras ajustadas, el modelo más inclusivo que cubre sus necesidades de apoyo sería '+MN[A.m.k]+'.':'';
+ if(A.k>=0&&A.k<C.k)return 'Es el resultado con el entorno actual. Con las barreras ajustadas, el modelo más inclusivo que cubre sus necesidades de apoyo sería '+MN[A.m.k]+'. Esa distancia es el margen de inclusión que depende del centro.';
+ if(mv.length)return 'Las barreras suben la '+NAI+' en '+joinY(mv.map(a=>II(esc(lc(a.n)))))+', pero no cambian el modelo.';
+ return 'No has indicado barreras que cambien la '+NAI+'.'}
+function rBar(){
+ const tip0=(a,v)=>'Como no hay barreras minimizables o eliminables con ajustes razonables, se mantiene el nivel que indicaste: '+II('nivel '+v+': '+esc(a.p[v-1])),
+  tipK=(a,k,v)=>{const w=v-sgB(a)*k;return 'De minimizarse o eliminarse las barreras del entorno, el nivel de '+(a.g==='o'?NAI:EXI)+' en '+II(esc(lc(a.n)))+' sería el '+II('nivel '+w+': '+esc(a.p[w-1]))+'.'},
+  tipOut=(a,k,v)=>a.id==='cu'&&k===2&&(v-2)>=1?'No disponible. En '+II('ajustes curriculares')+' las barreras suben la '+NAI+' como máximo un nivel: la barrera metodológica no cambia la distancia curricular.':'No disponible. Indicaste el '+II('nivel '+v)+' en '+II(esc(lc(a.n)))+(a.g==='o'?' y la escala empieza en el '+II('nivel 1'):' y la escala acaba en el '+II('nivel 4'))+': si se minimizan o eliminan las barreras, '+(a.g==='o'?'la '+NAI+' no puede bajar':'la '+EXI+' no puede subir')+' '+k+' nivel'+(k>1?'es':'')+'.';
+ $('bars').innerHTML=['A','P','B'].map(d=>'<h3 class="bdom">'+capF(DOMN[d])+'</h3>'+ENV.filter(a=>(DOM[a.id][0]||'B')===d).map(a=>{const v=S.e[a.id],cur=kB(a),mx=maxB(a),sg=a.g==='o'?'+':'−';
+  return `<div class="brow"><span>${a.n}${a.g==='d'?' <small>(exigencia)</small>':''}</span><div class="seg" role="group" aria-label="${esc(a.n)}">${[0,1,2].map(k=>{const out=k>mx,tp=k===0?tip0(a,v):out?tipOut(a,k,v):tipK(a,k,v);
+   return `<button class="tip" data-h="1" data-tip="${esc(tp)}" data-ba="${a.id}" data-bk="${k}" aria-pressed="${cur===k}"${out?' aria-disabled="true"':''}>${k?sg+k:'0'}</button>`}).join('')}</div></div>`}).join('')).join('')}
+function cursor(){
+ const ix=ENV.map(a=>MODS.findIndex(m=>avail(m)&&stat(a,m)!=='no'));
+ if(ix.some(i=>i<0))return {k:-1,ix,base:-1,acc:null};
+ const base=Math.max(...ix);let k=base,acc=null;
+ while(k<MODS.length&&(!avail(MODS[k])||level(evalM(MODS[k]))==='no')){if(acc===null&&avail(MODS[k]))acc={from:k,n:evalM(MODS[k]).dep.length};k++}
+ if(k>=MODS.length)return {k:-1,ix,base,acc};
+ const r=evalM(MODS[k]);let skip=false;if(noTea()&&k===2&&MODS.slice(0,2).every(m=>m.k==='tea'||level(evalM(m))==='no')&&level(evalM(MODS[1]))!=='no')skip=true;
+ return {k,ix,base,acc,r,m:MODS[k],skip}}
+const firstOk=a=>MODS.find(m=>{if(!avail(m))return false;const t=stat(a,m);return t==='ok'||t==='res'});
+function limits(){const O=MODS[0];return ENV.filter(a=>stat(a,O)==='no').map(a=>{const v=S.e[a.id],c=E(O)[a.id],f=firstOk(a),fn=f?MN[f.k]:'ninguno de los modelos';
+ return a.g==='o'?`${a.n}: el mapa de apoyos estimado pide nivel ${v} y la oferta de la ordinaria con apoyos llega al nivel ${c}. Es un límite de la dotación prevista para la ordinaria con apoyos; el modelo más inclusivo que lo cubre es ${fn}.`
+ :`${a.n}: puede asumir el nivel ${v} y la ordinaria con apoyos espera el nivel ${c}. Es un límite de la organización prevista para la ordinaria con apoyos; el modelo más inclusivo que se ajusta es ${fn}.`})}
+function curText(){const C=cursor(),inf=S.stage==='inf'?' En Infantil el funcionamiento tiene más margen de evolución y menor valor predictivo: el resultado orienta el inicio de un itinerario en este modelo de apoyo, pero podría ser necesario cambiar a medio plazo.':'';
+ if(C.k<0)return {C,h:'Ningún modelo incluye todo el mapa de apoyos estimado.',s:'El mapa estimado pide más de lo que ofrece incluso el centro específico; ante esta incoherencia teórica, se sugiere revisar la estimación de las necesidades.'};
+ const r=C.r,dep=r.dep,mn=C.m.n.toLowerCase(),O=evalM(MODS[0]);
+ let h,s;
+ if(C.k===0&&!dep.length){h='El mapa de apoyos estimado cabe en la ordinaria con apoyos.';s='Todos los apoyos que necesita están dentro de su oferta; no hace falta avanzar en el continuo.'}
+ else if(!dep.length){h='El mapa de apoyos estimado lleva '+aM(C.m.k)+'.';s='Es el modelo más inclusivo '+(C.skip?'elegible ':'')+'que cubre sus necesidades de apoyo.'+(O.no.length&&ordIn()?' La ordinaria con apoyos no prevé: '+joinY(O.no.map(a=>lc(a.n)))+'.':'')}
+ else{h=(C.k===0?'El mapa de apoyos estimado cabe en la ordinaria con apoyos, según centro.':'El mapa de apoyos estimado lleva '+aM(C.m.k)+', según centro.');s=capF(joinY(dep.map(a=>lc(a.n))))+(dep.length>1?' quedan':' queda')+' a un nivel de su oferta: depende de la dotación y el funcionamiento del centro concreto. Conviene fijar un punto de revisión ante la incertidumbre de que no haya un modelo que encaje idealmente.'}
+ if(C.acc)s+=' El cursor avanza un tramo por acumulación: en '+MN[MODS[C.acc.from].k]+', '+C.acc.n+' ejes quedan a un nivel a la vez; probablemente no podrían ser atendidos con garantías.';
+ if(C.skip)s+=' Sin TEA, el apoyo extenso y especializado, que cubriría el mapa de apoyos estimado, no es posible: el siguiente modelo que la Administración educativa tiene previsto es la unidad de educación especial en centro ordinario.';
+ if(C.m.k==='tea'&&S.tea!=='si')s+=' '+TEAN;
+ if(r.res.length)s+=' '+capF(MN[C.m.k])+' ofrece menos presencia en el grupo ordinario de la que podría asumir: es el coste en inclusión de ese modelo de apoyo.';
+ return {C,h,s:s+inf}}
+function rRes(){
+ const T=curText(),C=T.C,A=atAdj(cursor),mv=movedB(),vA=adjE();
+ if(C.k>=0)T.h='Modelo más inclusivo que cubre sus necesidades de apoyo: '+lc(C.m.n)+(C.r.dep.length?', según centro':'')+'.';
+ const bs=barSub(C,A);
+ $('verd').textContent=T.h;$('vsub').innerHTML=(bs?bs+' ':'')+esc(T.s);
+ const x=i=>12.5+25*i,dep=C.k>=0&&C.r.dep.length;
+ const pos=C.k<0?100:x(C.k);
+ let h='<div class="trk"></div>';
+ if(C.k>0||C.k<0)h+=`<div class="fill" style="width:${pos-12.5}%;${C.k<0?'background:var(--rd)':''}"></div>`;
+ if(dep&&C.k<3)h+=`<div class="amb" style="left:${x(C.k)}%;width:25%"></div>`;
+ h+=MODS.map((m,i)=>`<div class="stp ${C.k<0||i<=C.k?'on':''} ${avail(m)?'':'off'}" style="left:${x(i)}%"></div>`).join('');
+ if(A.k>=0&&C.k>=0&&A.k<C.k)h+=`<div class="gap" style="left:${x(A.k)}%;width:${25*(C.k-A.k)}%"></div><div class="gl" style="left:${(x(A.k)+x(C.k))/2}%">Margen de inclusión</div>`;
+ if(A.k>=0&&A.k!==C.k)h+=`<div class="knob adj" style="left:${x(A.k)}%"></div><div class="flag adj" style="left:${x(A.k)}%">Barreras ajustadas</div>`;
+ h+=`<div class="knob now ${C.k<0?'none':dep?'dep':''}" style="left:${C.k<0?97:pos}%"></div>`;
+ if(C.k>=0)h+=`<div class="flag" style="left:${pos}%">${A.k===C.k?'Entorno actual y ajustado':'Entorno actual'}</div>`;
+ h+=MODS.map((m,i)=>`<div class="lbl ${i===C.k||i===A.k?'at':''}" style="left:${x(i)}%">${i===0?'<small>Punto de partida del modelo</small>':''}${m.n}${avail(m)?'':'<small style="color:var(--rd)">No elegible sin TEA</small>'}${m.k===(S.ref||'uee')?'<small class="h">Hipótesis principal</small>':m.k===S.ref2?'<small class="h">Hipótesis de contraste</small>':''}</div>`).join('');
+ $('cur').innerHTML=h;
+ const O=MODS[0],drv=C.base>0?ENV.filter((a,i)=>C.ix[i]===C.base):[];
+ const Ht=hyps(),oo=ordOnly();
+ const MXN={ord:'Ordinaria',tea:'Apoyo extenso',uee:'UEE',cee:'CEE'};
+ const IC={ok:'✓',res:'✓',dep:'≈',no:'✕'},cst=t=>t==='res'?'ok':t;
+ const ad=i=>A.k>=0&&i===A.k&&A.k!==C.k?'adj':'';
+ const hd='<thead><tr><th>Eje</th><th>Necesita</th>'+MODS.map((m,i)=>`<th class="${i===C.k?'now':''} ${ad(i)} ${avail(m)?'':'off'}">${MXN[m.k]}${m.k==='tea'?'<small>(sólo TEA)</small>':''}${m.k===(S.ref||'uee')?'<small class="h">Hipótesis principal</small>':m.k===S.ref2?'<small class="h">Hipótesis de contraste</small>':''}</th>`).join('')+'</tr></thead>';
+ let bd='<tbody>';['A','P','B'].forEach(d=>{const ax=ENV.filter(a=>(DOM[a.id][0]||'B')===d);if(!ax.length)return;bd+=`<tr class="dom"><td colspan="${MODS.length+2}">${capF(DOMN[d])}</td></tr>`;
+  ax.forEach(a=>{const hit=vA[a.id]!==S.e[a.id],bmT=hit?'Marca ámbar: en '+II(esc(lc(a.n)))+' las barreras del entorno '+(a.g==='o'?'aumentan hoy la '+NAI:'reducen hoy la '+EXI)+'. Con el entorno actual es el '+II('nivel '+S.e[a.id])+'; si las barreras se minimizasen o eliminasen, sería el '+II('nivel '+vA[a.id])+'.':'';
+  bd+=`<tr class="${hit?'hit':''}"><td class="ax">${hit?`<span class="tip bmk" tabindex="0" data-h="1" data-tip="${esc(bmT)}" aria-label="Marca ámbar"></span>`:''}<span${tipA(DEF[a.id])}>${a.n}</span>${a.g==='d'?'<i>lo que el alumno puede asumir</i>':''}</td><td class="nd"><span${tipA(a.n+' · nivel '+S.e[a.id]+': '+a.p[S.e[a.id]-1])}>${S.e[a.id]}</span>${hit?'<s>('+vA[a.id]+')</s>':''}</td>`+MODS.map((m,i)=>{const t=cst(stat(a,m)),v=E(m)[a.id];return `<td class="mc ${i===C.k?'now':''} ${ad(i)} ${avail(m)?'':'off'}"><span${tipA(SN[m.k]+' · nivel '+v+': '+a.p[v-1])}><span class="k ${t}">${IC[t]}<small>${v}</small></span></span></td>`}).join('')+'</tr>'})});
+ bd+='</tbody><tfoot><tr><td></td><td></td>'+MODS.map((m,i)=>{const r=evalM(m),no=r.no.length,dp=r.dep.length;return `<td class="${i===C.k?'now':''} ${avail(m)?'':'off'}">${no?no+' ✕':dp>MAXDEP?dp+' ≈<br>acumulación':dp?dp+' ≈':'todo ✓'}</td>`}).join('')+'</tr></tfoot>';
+ $('plan').innerHTML=hd+bd;
+ const L=limits();
+ if(oo||Ht.some(m=>m.k==='ord'))$('lims').innerHTML=L.length?'<h3>Límites del sistema</h3><ul>'+L.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'';
+ else{const W=ordWhy();$('lims').innerHTML='<h3>'+W.t+'</h3><p>'+W.x+'</p>'}
+}
+function ordWhy(){const Or=evalM(MODS[0]),dp=Or.dep.map(a=>lc(a.n)),PO='La ordinaria con apoyos, punto de partida del modelo,';
+ if(!Or.no.length&&!Or.dep.length)return {t:'La ordinaria con apoyos',x:'El mapa de apoyos estimado cabe en la oferta de la ordinaria con apoyos en todos los ejes.'};
+ if(!Or.no.length&&Or.dep.length<=MAXDEP)return {t:'La ordinaria con apoyos',x:'La ordinaria con apoyos queda a un nivel en '+joinY(dp)+': que pueda darlo dependerá del centro.'};
+ const W=why(Or),okD=['A','P','B'].filter(d=>!W.dd.includes(d)).map(d=>DOMN[d]);
+ const dom=' Afectan '+(W.dd.length>1?'a los dominios de ':'al dominio de ')+joinY(W.dd.map(d=>DOMN[d]))+(okD.length?'; '+joinY(okD)+(okD.length>1?' quedan cubiertos':' queda cubierto'):'')+'.';
+ let x;
+ if(Or.no.length){const ap=Or.no.filter(a=>a.g==='o').map(a=>lc(a.n)),ex=Or.no.filter(a=>a.g==='d').map(a=>lc(a.n)),pp=[];
+  if(ap.length)pp.push('no tiene previstos los apoyos que pide el mapa estimado en '+joinY(ap));
+  if(ex.length)pp.push(ap.length?'. En '+joinY(ex)+', espera más de lo que el alumno puede asumir':'espera más de lo que el alumno puede asumir en '+joinY(ex));
+  x=PO+' '+pp.join('')+'.'+(Or.dep.length?' Además, queda a un nivel en '+joinY(dp)+'.':'')+' Son límites de la dotación y de la organización del modelo de apoyos, no de la alumna o el alumno.'}
+ else x=PO+' queda a un nivel en '+joinY(dp)+': son demasiados añadidos a la vez para atenderlos con garantías con su dotación. Es un límite de la dotación prevista, no de la alumna o el alumno.';
+ return {t:'Por qué no cubre la ordinaria',x:x+dom}}
+
+const TP=14,tpos=l=>`calc(${TP}px + (100% - ${2*TP}px) * ${(4-l)/3})`;
+function trk(k,id,name,v,lo,hi){
+ let h=`<div class="trk" data-k="${k}" data-id="${id}" tabindex="0" role="slider" aria-label="${name}" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${v}"><div class="slot"></div><div class="fill" style="height:calc((100% - ${2*TP}px) * ${(v-1)/3})"></div>`;
+ h+=[1,2,3,4].map(l=>`<i class="tk" style="top:${tpos(l)}"></i>`).join('');
+ if(lo){h+=`<i class="rf" style="top:${tpos(lo)}"></i>`;if(hi!==lo)h+=`<i class="rf" style="top:${tpos(hi)}"></i><i class="rb" style="top:${tpos(hi)};bottom:calc(100% - ${tpos(lo)})"></i>`}
+ return h+`<div class="cap" style="top:${tpos(v)}"></div></div>`}
+function rStu(){
+ const M=refMod();
+ document.querySelectorAll('#stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===S.stage));
+ document.querySelectorAll('#teasel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tea===(S.tea||'nd')));
+ $('pick').innerHTML=MODS.map(m=>`<button data-pre="${m.k}" aria-pressed="${S.ref===m.k}"${avail(m)?'':' disabled title="No elegible sin TEA"'}>${m.n}</button>`).join('');
+ $('pick2').innerHTML=`<button data-pre2="none" aria-pressed="${!S.ref2}">Ninguna</button>`+MODS.filter(m=>m.k!==S.ref).map(m=>`<button data-pre2="${m.k}" aria-pressed="${S.ref2===m.k}"${avail(m)?'':' disabled title="No elegible sin TEA"'}>${m.n}</button>`).join('');
+ $('stu').innerHTML=[['A','Aprendizaje'],['P','Participación'],['B','Bienestar']].filter(([d])=>inV(d)).map(([d,n])=>{const it=STU.filter(x=>x.d===d);
+  return `<div class="grp"><div class="gh"><span>${n}</span><b>${mean(it.map(x=>S.v[x.id])).toFixed(1)}</b></div><div class="cols">${it.map(x=>`<div class="col ${S.sS===x.id?'sel':''}" data-cs="${x.id}">${trk('s',x.id,x.n,S.v[x.id],...rngS(M,x.id))}<div class="cn"><span${tipA(x.n+': '+DEFS[x.id])}>${x.sh}</span></div><div class="cv">${S.v[x.id]}</div></div>`).join('')}</div></div>`}).join('');
+ const x=stuById(S.sS),ds=descS(x),lk=LINK[x.id].map(([e,g])=>lc(envById(e).n)+(g<0?' (en sentido inverso)':' (en el mismo sentido)')).join(' y ');
+ $('sdesc').innerHTML=`<h3>${x.n}</h3><p class="def">${DEFS[x.id]}</p><p class="meta">Orienta la estimación de la necesidad de apoyo en el ecualizador de necesidades: ${lk}. La escala es la misma en Infantil y Primaria.</p><div class="lv">${[4,3,2,1].map(l=>`<button class="${S.v[x.id]===l?'cur':''}" data-s="${x.id}" data-l="${l}"><b>${l}</b><span>${ds[l-1]}</span></button>`).join('')}</div>`}
+
+function rEnv(){
+ const M=refMod();
+ document.querySelectorAll('.lkc').forEach(c=>{c.checked=S.link});$('refn').textContent=M.t;
+ const G=[['o','Apoyos que necesita'],['d','Exigencias que puede asumir']],C=centre(M);
+ const dE=a=>DOM[a.id][0]||'B';
+ $('env').innerHTML=G.filter(([g])=>ENV.some(a=>a.g===g&&inV(dE(a)))).map(([g,n])=>`<div class="grp ${g}"><div class="gh"><span>${n}</span></div><div class="cols">${ENV.filter(a=>a.g===g&&inV(dE(a))).map(a=>{const v=S.e[a.id],st=stat(a,M);
+  const z=C&&C[a.id],gm=z&&z.lim&&z.cc!==E(M)[a.id]?z.cc:0;
+  return `<div class="col ${S.sE===a.id?'sel':''} ${S.moved.includes(a.id)?'mv':''}" data-ce="${a.id}">${trk('e',a.id,a.n,v,E(M)[a.id],E(M)[a.id])}<div class="cn"><span${tipA(a.n+': '+DEF[a.id])}>${a.sh}</span></div><div class="cv">${v}</div><div class="dot ${st}" title="${fits[st]}"></div><div class="cen" title="${z&&z.lim?'Lectura en este centro: '+(z.pend?'pendiente (Desconocido)':labC[z.st]):''}">${z&&z.lim?(z.pend?'?':z.d>0?'+1':z.d<0?'−1':''):''}</div></div>`}).join('')}</div></div>`).join('');
+ document.querySelectorAll('.msg').forEach(x=>{x.textContent=S.msg});
+ const a=envById(S.sE),v=S.e[a.id],c=E(M)[a.id],st=stat(a,M),dv=DRV[a.id]||[];
+ const what=a.g==='o'?'Apoyo que necesita':'Exigencia que puede asumir',O0=MODS[0],c0=E(O0)[a.id];
+ $('edesc').innerHTML=`<h3>${a.n}</h3><p class="def">${DEF[a.id]}</p><div class="lv">${[4,3,2,1].map(l=>`<button class="${v===l?'cur':''}" data-e="${a.id}" data-l="${l}"><b>${l}</b><span>${a.p[l-1]}</span></button>`).join('')}</div>`}
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+const list=a=>a.length?a.map(x=>lc(x.n)).join(', '):'';
+function summaryOld(){
+ const {ev,b}=best(),M=refMod(),A=ev.find(e=>e.m.k===M.k),stg=S.stage==='inf'?'Educación Infantil':'Educación Primaria';
+ const H=[],T=[];const h=x=>H.push(x),t=x=>T.push(x);
+ const obs=(S.ob||'').trim();
+ h('<h3>Informe de análisis de escolarización</h3>');
+ const meta='Fecha: '+today()+' · Etapa: '+stg+' · Modalidad analizada: '+M.n;
+ h('<p class="meta">'+esc(meta)+'</p>');t('INFORME DE ANÁLISIS DE ESCOLARIZACIÓN');t(meta);
+ // 1 perfil
+ h('<h4>1. Perfil de funcionamiento</h4>');t('');t('1. PERFIL DE FUNCIONAMIENTO');
+ [['A','Aprendizaje'],['P','Participación'],['B','Bienestar']].forEach(([d,n])=>{const it=STU.filter(x=>x.d===d);
+  h('<p style="margin:8px 0 2px"><b>'+n+'</b></p><ul>'+it.map(x=>'<li><span class="lv">'+S.v[x.id]+'</span>'+esc(x.n)+': '+esc(descS(x)[S.v[x.id]-1])+'</li>').join('')+'</ul>');
+  t(n+':');it.forEach(x=>t('- '+x.n+' ('+S.v[x.id]+'): '+descS(x)[S.v[x.id]-1]))});
+ const vals=STU.map(x=>S.v[x.id]),mx=Math.max(...vals),mn=Math.min(...vals);
+ const fu=mx>mn?STU.filter(x=>S.v[x.id]===mx):[],li=mx>mn?STU.filter(x=>S.v[x.id]===mn):[];
+ const below=STU.filter(x=>x.ax&&S.v[x.id]<x.ax[S.stage]);
+ const syn=[];
+ const half=STU.length/2;
+ if(li.length>half)syn.push('Perfil mayoritariamente en el nivel '+mn+(fu.length?'; destacan por encima: '+list(fu):'')+'.');
+ else if(fu.length>half)syn.push('Perfil mayoritariamente en el nivel '+mx+(li.length?'; mayores necesidades en: '+list(li):'')+'.');
+ else{if(fu.length)syn.push('Puntos fuertes relativos: '+list(fu)+'.');if(li.length)syn.push('Mayores necesidades: '+list(li)+'.')}
+ if(mx===mn)syn.push('Perfil homogéneo en el nivel '+mx+'.');
+ syn.push(below.length?'Por debajo del perfil de funcionamiento de referencia en: '+list(below)+'.':'Alcanza el perfil de funcionamiento de referencia en todos los indicadores que lo tienen.');
+ h('<p>'+syn.map(esc).join(' ')+'</p>');t(syn.join(' '));
+ // 2 necesidades
+ h('<h4>2. Necesidades de apoyo estimadas</h4>');t('');t('2. NECESIDADES DE APOYO ESTIMADAS');
+ [['o','Apoyos requeridos'],['d','Exigencias que puede asumir']].forEach(([g,n])=>{const it=ENV.filter(a=>a.g===g);
+  h('<p style="margin:8px 0 2px"><b>'+n+'</b></p><ul>'+it.map(a=>'<li><span class="lv">'+S.e[a.id]+'</span>'+esc(a.n)+': '+esc(a.p[S.e[a.id]-1])+((S.man||[]).includes(a.id)?' <span class="tg">(ajustado por juicio profesional)</span>':'')+'</li>').join('')+'</ul>');
+  t(n+':');it.forEach(a=>t('- '+a.n+' ('+S.e[a.id]+'): '+a.p[S.e[a.id]-1]+((S.man||[]).includes(a.id)?' [ajustado por juicio profesional]':'')))});
+ // 3 ajuste modalidad analizada
+ h('<h4>3. Ajuste con la modalidad analizada</h4>');t('');t('3. AJUSTE CON LA MODALIDAD ANALIZADA');
+ const r=A.r,aj=[];
+ aj.push(M.n+': '+lab[A.L].toLowerCase()+'.');
+ if(r.ok.length)aj.push('Se ajusta en: '+list(r.ok)+'.');
+ if(r.res.length)aj.push('Cubre, pero ofrece menos presencia en el grupo ordinario de la que el alumno podría asumir.');
+ if(r.dep.length)aj.push('Cubre probable o según centro (un nivel de diferencia; punto de revisión): '+list(r.dep)+'.');
+ if(r.no.length)aj.push('No cubre (dos niveles o más): '+list(r.no)+'.');
+ if(!r.no.length&&r.dep.length>MAXDEP)aj.push('No cubre por acumulación: '+r.dep.length+' ejes quedan a un nivel.');
+ const W=why(r);if(W.k==='no'||W.k==='acc')aj.push('Límite del recurso: la configuración de '+M.t+' '+W.txt.replace(/^No cubre/,'no cubre').replace(/\.$/,'')+'. Son límites del dispositivo, no del alumno.');else if(W.k==='dep')aj.push(W.txt);
+ h('<ul>'+aj.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');aj.forEach(x=>t('- '+x));
+ // 4 comparación
+ h('<h4>4. Equilibrio entre modalidades</h4>');t('');t('4. EQUILIBRIO ENTRE MODALIDADES');
+ h('<ul>'+ev.map(e=>'<li>'+esc(e.m.n)+': '+esc(lab[e.L].toLowerCase())+(b&&e.m.k===b.m.k?' <b>(equilibrio)</b>':'')+'</li>').join('')+'</ul>');
+ ev.forEach(e=>t('- '+e.m.n+': '+lab[e.L].toLowerCase()+(b&&e.m.k===b.m.k?' (equilibrio)':'')));
+ const O=ev.find(e=>e.m.k==='ord'),OW=why(O.r);
+ if(OW.k==='acc'||OW.k==='no'){const g='Lectura orientativa (razonamiento psicopedagógico, no criterio de decisión): en ordinaria con apoyos '+guess(OW.dd)+'.';h('<p><i>'+esc(g)+'</i></p>');t('');t(g)}
+ const conc=$('vsub').textContent;
+ h('<p><b>Conclusión orientativa.</b> '+esc(conc)+'</p>');t('');t('Conclusión orientativa: '+conc);
+ if(obs){h('<h4>5. Observaciones</h4><p style="white-space:pre-wrap">'+esc(obs)+'</p>');t('');t('5. OBSERVACIONES');t(obs)}
+ const ft='Documento orientativo de apoyo a la toma de decisiones del EOEP. No sustituye a la evaluación psicopedagógica ni al dictamen de escolarización.';
+ h('<p class="foot">'+esc(ft)+'</p>');t('');t(ft);
+ $('rep').innerHTML=H.join('');$('out').value=T.join('\n')}
+
+function summary(){
+ const {ev,b}=best(),M=refMod(),A=ev.find(e=>e.m.k===M.k),stg=S.stage==='inf'?'Educación Infantil':'Educación Primaria';
+ const H=[],T=[],obs=(S.ob||'').trim();
+ const P=(x,lead)=>{H.push('<p>'+(lead?'<b>'+esc(lead)+'</b> ':'')+esc(x).replace(/\u0001/g,'<i>').replace(/\u0002/g,'</i>')+'</p>');T.push((lead?lead+' ':'')+x.replace(/[\u0001\u0002]/g,''));T.push('')};
+ const Hd=x=>{H.push('<h4>'+esc(x)+'</h4>');T.push(x.toUpperCase())};
+ const low=t=>lc(t).replace(/\.$/,''),cap=t=>t.charAt(0).toUpperCase()+t.slice(1),dot=t=>/[.]$/.test(t)?t:t+'.';
+ const nm=x=>lc(x.n),man=id=>(S.man||[]).includes(id);
+ const ART={A1:'los',A2:'la',A3:'la',P1:'la',P2:'la',P3:'la',B1:'el',B2:'la',B3:'la'};
+ const conA=(c,id)=>ART[id]==='el'&&/ a$/.test(c)?c+'l':c+' '+ART[id];
+ const CN=['En cuanto a','Respecto a','En lo que se refiere a'],PRE=['Por ello,','En consecuencia,','Esto se traduce en que'];
+ const sv=Sv(M),se=E(M);
+ const imp=a=>{const dv=DRV[a.id]||[];if(!dv.length)return null;return clamp(Math.round(se[a.id]+mean(dv.map(([s,g])=>g*(S.v[s]-sv[s])))))};
+ const gap=a=>{const i=imp(a),v=S.e[a.id];if(i===null||i===v)return '';const d=v-i,n=Math.abs(d)===1?'un nivel':['','','dos','tres'][Math.abs(d)]+' niveles';
+  return ' '+(a.g==='o'?'Esta necesidad':'Esta exigencia')+' se ha estimado '+n+' '+(d>0?'por encima':'por debajo')+' de lo que se desprende de su perfil de funcionamiento'+(man(a.id)?', por juicio profesional':'')+'.'};
+ const need=a=>'\u0001'+(a.g==='o'?'Necesidad de apoyo estimada':'Exigencia que puede asumir')+' en «'+nm(a)+'» (nivel '+S.e[a.id]+'):\u0002 '+dot(low(a.p[S.e[a.id]-1]));
+ H.push('<h3>Informe de análisis de escolarización</h3>');
+ const meta='Fecha: '+today()+' · Etapa: '+stg+' · Hipótesis principal: '+refMod().n+(S.ref2&&S.ref2!==S.ref?' · Hipótesis de contraste: '+modBy(S.ref2).n:'')+' · TEA: '+({si:'sí',no:'no'}[S.tea]||'sin indicar');
+ H.push('<p class="meta">'+esc(meta)+'</p>');T.push('INFORME DE ANÁLISIS DE ESCOLARIZACIÓN',meta,'');
+ Hd('1. Funcionamiento y necesidades de apoyo');
+ const vals=STU.map(x=>S.v[x.id]),mx=Math.max(...vals),mn=Math.min(...vals),half=STU.length/2;
+ const fu=mx>mn?STU.filter(x=>S.v[x.id]===mx):[],li=mx>mn?STU.filter(x=>S.v[x.id]===mn):[];
+ const below=STU.filter(x=>x.ax&&S.v[x.id]<x.ax[S.stage]);
+ let syn='En conjunto, ';
+ if(mx===mn)syn+='el perfil de funcionamiento es homogéneo, en el nivel '+mx+'.';
+ else if(li.length>half)syn+='el perfil de funcionamiento se sitúa mayoritariamente en el nivel '+mn+', con puntos fuertes relativos en '+joinY(fu.map(nm))+'.';
+ else if(fu.length>half)syn+='el perfil de funcionamiento se sitúa mayoritariamente en el nivel '+mx+', con mayores necesidades en '+joinY(li.map(nm))+'.';
+ else syn+='los puntos fuertes relativos del perfil están en '+joinY(fu.map(nm))+', y las mayores necesidades, en '+joinY(li.map(nm))+'.';
+ P('El funcionamiento que se describe es la base de conocimiento desde la que se estiman las necesidades de apoyo, entendidas como la distancia entre lo que hace hoy y lo que se espera de sus iguales de la misma edad sin discapacidad en un entorno ordinario, expresada en términos del apoyo que cubre esa distancia (paradigma de apoyos de la AAIDD). '+syn+' A continuación se describe el funcionamiento en cada dominio y la necesidad de apoyo estimada en el eje relacionado.');
+ let k=0;
+ [['A','Aprendizaje.'],['P','Participación.'],['B','Bienestar.']].forEach(([d,n])=>{const s=[];
+  STU.filter(x=>x.d===d).forEach(x=>{
+   s.push(conA(CN[k%CN.length],x.id)+' '+nm(x)+', se sitúa en el nivel '+S.v[x.id]+'. '+dot(descS(x)[S.v[x.id]-1]));
+   LINK[x.id].filter(([e])=>e!=='cs').forEach(([e])=>s.push(need(envById(e))));k++});
+  if(d==='B')s.push(need(envById('cs')));
+  P(s.join(' '),n)});
+ const O=MODS[0],Or=evalM(O),okO=[...Or.ok,...Or.res],Hs=hyps(),oo=ordOnly();let nS=2;
+ if(!oo){Hd('2. Mapa de apoyos estimado y oferta '+(Hs.length>1?'de las hipótesis':'de la hipótesis'));nS=3;
+  Hs.forEach(m=>{const r=evalM(m),pp=[];
+   const nt=a=>nm(a)+(a.g==='o'?' (nivel '+S.e[a.id]+'; su oferta llega al nivel '+E(m)[a.id]+')':' (puede asumir el nivel '+S.e[a.id]+'; ese modelo espera el nivel '+E(m)[a.id]+')');
+   if(r.dep.length)pp.push('queda a un nivel en '+joinY(r.dep.map(nm))+(!r.no.length&&r.dep.length>MAXDEP?', una acumulación de añadidos que, probablemente, no podría ser atendida con garantías':', de modo que cabe según la dotación y el funcionamiento del centro'));
+   if(r.no.length)pp.push('pide más de lo previsto en '+joinY(r.no.map(nt)));
+   let t=('Sobre la oferta de '+MN[m.k]).replace(' de el ',' del ')+', el mapa de apoyos estimado '+(pp.length?pp.join('; y '):'cabe en todos los ejes')+'.';
+   if(r.res.length)t+=' Ofrece menos presencia en el grupo ordinario de la que podría asumir: es el coste en inclusión de ese modelo de apoyo.';
+   P(t)});
+  if(!Hs.some(m=>m.k==='ord')){const W=ordWhy();Hd('3. '+W.t);nS=4;P(W.x)}}
+ if(oo){Hd('2. Mapa de apoyos estimado sobre la ordinaria');nS=3;
+ const noTxt=a=>nm(a)+(a.g==='o'?' (nivel '+S.e[a.id]+'; su oferta llega al nivel '+E(O)[a.id]+')':' (puede asumir el nivel '+S.e[a.id]+'; la ordinaria espera el nivel '+E(O)[a.id]+')');
+ if(!Or.dep.length&&!Or.no.length)P('Se parte de la escolarización ordinaria con apoyos. La oferta de la ordinaria con apoyos cubre todos los apoyos estimados.');
+ else{let t='Se parte de la escolarización ordinaria con apoyos.';
+  if(okO.length)t+=' Su oferta cubre los apoyos estimados en '+joinY(okO.map(nm))+'.';
+  if(Or.dep.length)t+=' '+cap(joinY(Or.dep.map(nm)))+(Or.dep.length>1?' quedan':' queda')+' a un nivel de esa oferta, de modo que '+(Or.dep.length>1?'caben':'cabe')+' según la dotación y el funcionamiento del centro.';
+  if(Or.no.length)t+=' El mapa estimado requiere apoyos que la ordinaria con apoyos no tiene previstos en '+joinY(Or.no.map(noTxt))+'.';
+  P(t)}}
+ Hd(nS+'. Modelo de apoyo que puede dar el mapa de apoyos estimado');
+ const CT=curText(),C=CT.C;let s3='';
+ if(C.k<0)s3='Ningún modelo incluye todo el mapa de apoyos estimado: pide más de lo que ofrece incluso el centro específico. Ante esta incoherencia teórica, se sugiere revisar la estimación de las necesidades.';
+ else{const r=C.r;
+  s3=C.k===0?'La ordinaria con apoyos puede dar el mapa de apoyos estimado; no hace falta avanzar en el continuo.':'El modelo más inclusivo '+(C.skip?'elegible ':'')+'que cubre sus necesidades de apoyo es '+MN[C.m.k]+'.';
+  if(r.dep.length)s3+=' '+cap(joinY(r.dep.map(nm)))+(r.dep.length>1?' quedan':' queda')+' a un nivel de su oferta, de modo que la respuesta depende de la dotación y el funcionamiento del centro concreto; es importante establecer algún punto de revisión debido a la incertidumbre.';
+  if(C.skip)s3+=' Sin TEA, el apoyo extenso y especializado, que cubriría el mapa de apoyos estimado, no es posible: el siguiente modelo que la Administración educativa tiene previsto es la unidad de educación especial en centro ordinario.';
+  if(C.m.k==='tea'&&S.tea!=='si')s3+=' '+TEAN;
+  if(C.acc)s3+=' '+cap(MN[MODS[C.acc.from].k])+' se queda a un nivel en '+C.acc.n+' ejes a la vez; esos añadidos, probablemente, no podrán ser atendidos con garantías.';
+  if(r.res.length)s3+=' Ofrece, no obstante, menos presencia en el grupo ordinario de la que podría asumir: es el coste en inclusión de ese modelo de apoyo.';
+  if(C.k>0)s3+=' Los límites descritos son límites de la oferta prevista para cada modelo, no límites de la alumna o el alumno.';
+  if(S.stage==='inf')s3+=' En Infantil el funcionamiento tiene más margen de evolución y menor valor predictivo: el resultado orienta el inicio de un itinerario en este modelo de apoyo, pero podría ser necesario cambiar a medio plazo.'}
+ P(s3);
+ const OW=why(Or);
+ if((OW.k==='acc'||OW.k==='no')&&(oo||Hs.some(m=>m.k==='ord')))P('Como lectura orientativa, que responde al razonamiento psicopedagógico y no es un criterio de decisión, en ordinaria con apoyos '+guess(OW.dd)+'.');
+ let nH=nS+1;
+ {const mv=movedB(),A=atAdj(cursor),I1=x=>'\u0001'+x+'\u0002';Hd(nH+'. Barreras del entorno');nH++;
+  if(!mv.length)P('El equipo no ha valorado barreras del entorno, eliminables o minimizables con ajustes razonables, que aumenten la '+I1('necesidad de apoyo')+'.');
+  else{const vA=adjE(),mN=C.k>=0?MN[C.m.k]:'ninguno de los modelos';
+   P('Se valora que hay barreras en el entorno escolar que, puesto que no son minimizadas o eliminadas con ajustes razonables curriculares, organizativos o metodológicos, aumentan la '+I1('necesidad de apoyo')+' en '+joinY(mv.map(a=>I1(nm(a))))+'. Con el entorno actual, con las barreras sin eliminar o minimizar, el modelo más inclusivo que cubre sus necesidades de apoyo es '+mN+'.'+(A.k>=0&&A.k!==C.k?' Con esas barreras ajustadas, sería '+MN[A.m.k]+'.':' Con esas barreras ajustadas, sería el mismo.'));
+   const ef=a=>{const k=kB(a);return (a.g==='o'?'Sube':'Baja')+' '+k+' nivel'+(k>1?'es':'')+': del '};
+   H.push('<table class="bt"><tr><th>Eje</th><th>Efecto de las barreras, según la valoración del equipo</th></tr>'+mv.map(a=>'<tr><td><i>'+esc(a.n)+'</i></td><td>'+ef(a)+'<i>nivel '+vA[a.id]+'</i> al <i>nivel '+S.e[a.id]+'</i>.</td></tr>').join('')+'</table>');
+   mv.forEach(a=>T.push('- '+a.n+': '+ef(a)+'nivel '+vA[a.id]+' al nivel '+S.e[a.id]+'.'));T.push('')}}
+ if(C.k>=0&&!Hs.includes(C.m)){Hd(nH+'. Contraste con '+(Hs.length>1?'las hipótesis':'la hipótesis'));nH++;
+  let t='La hipótesis principal era '+MN[Hs[0].k]+(Hs[1]?', y la de contraste, '+MN[Hs[1].k]:'')+'. Según el mapa de apoyos estimado, el cursor se sitúa en '+MN[C.m.k]+'.';
+  Hs.forEach(m=>{const ri=MODS.indexOf(m),rr=evalM(m);
+   if(!avail(m))t+=' '+capF(MN[m.k])+' no es posible porque la alumna o el alumno no tiene TEA.';
+   else if(ri<C.k)t+=rr.no.length?' En '+MN[m.k]+', los ejes que marcan la diferencia son '+joinY(rr.no.map(nm))+'.':' En '+MN[m.k]+', ningún eje queda fuera de su oferta, pero '+rr.dep.length+' quedan a un nivel a la vez ('+joinY(rr.dep.map(nm))+').';
+   else t+=' '+capF(MN[m.k])+' ofrece más apoyo del que pide el mapa de apoyos estimado, con más restricción (menos inclusión) de la necesaria.'});
+  P(t)}
+ if(obs){Hd(nH+'. Observaciones');H.push('<p style="white-space:pre-wrap">'+esc(obs)+'</p>');T.push(obs,'')}
+ const ft='Documento orientativo de apoyo a la toma de decisiones del EOEP. No sustituye a la evaluación psicopedagógica ni al dictamen de escolarización.';
+ H.push('<p class="foot">'+esc(ft)+'</p>');T.push(ft);
+ $('rep').innerHTML=H.join('');$('out').value=T.join('\n')}
+
+function render(){if(S.ghost===undefined)S.ghost=true;document.body.classList.toggle('noref',!S.ghost);const g=$('gt');g.textContent=S.ghost?'Ocultar líneas rojas':'Mostrar líneas rojas';g.setAttribute('aria-pressed',S.ghost);rRes();rStu();rEnv();rBar();summary();save()}
+
+function setStu(id,l){const d=l-S.v[id];S.v[id]=l;S.sS=id;S.moved=[];S.msg='';
+ if(!d||!S.link)return;
+ const parts=LINK[id].map(([e,g])=>{const o=S.e[e],n=clamp(o+g*d);S.e[e]=n;S.moved.push(e);S.sE=e;
+  return `${envById(e).n} ${o} → ${n}${n===o?' (en el tope)':''}`});
+ S.msg=`${stuById(id).n} ${d>0?'+':''}${d}: ${parts.join('; ')}.`}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-cs],[data-ce],input');if(!b)return;const d=b.dataset;
+ if(d.ba!==undefined){if(b.getAttribute('aria-disabled')==='true')return;S.b={...(S.b||{}),[d.ba]:+d.bk};setTimeout(render,0);return}
+ else if(d.tea){S.tea=d.tea;S.moved=[];if(d.tea==='no'){if(S.ref==='tea')S.ref='uee';if(S.ref2==='tea'||S.ref2===S.ref)S.ref2=null}S.msg=d.tea==='no'?'Sin TEA: el apoyo extenso y especializado no es elegible; el cursor lo salta.':d.tea==='si'?'Con TEA: el apoyo extenso y especializado es elegible.':'TEA sin indicar.'}
+ else if(d.st){S.stage=d.st;S.moved=[];S.msg='Etapa: '+(d.st==='inf'?'Infantil':'Primaria')+'. El perfil del alumno se conserva; cambia la oferta de apoyos de cada modelo.'}
+ else if(d.pre){S.ref=d.pre;if(S.ref2===d.pre)S.ref2=null;S.moved=[];S.msg='Hipótesis principal: '+lc(modBy(d.pre).n)+'. El perfil ajustado se conserva.'}
+ else if(d.pre2){S.ref2=d.pre2==='none'?null:d.pre2;S.moved=[];S.msg=S.ref2?'Hipótesis de contraste: '+lc(modBy(S.ref2).n)+'.':'Sin hipótesis de contraste.'}
+ else if(b.id==='ld'){const m=refMod();S.v=clone(Sv(m));S.e=clone(E(m));S.man=[];S.moved=[];S.msg='Cargada la oferta de apoyos de '+lc(m.n)+' como punto de partida.'}
+ else if(d.s&&d.l){setStu(d.s,+d.l)}
+ else if(d.cs){S.sS=d.cs}
+ else if(d.e&&d.l){S.e[d.e]=+d.l;S.man=[...new Set([...(S.man||[]),d.e])];S.sE=d.e;S.moved=[];S.msg='Ajuste manual de las necesidades de apoyo.'}
+ else if(d.ce){S.sE=d.ce}
+ else if(b.classList.contains('lkc')){S.link=b.checked}
+ else if(b.id==='gt'){S.ghost=!S.ghost}
+ else if(b.id==='cp'){summary();navigator.clipboard.writeText($('out').value).then(()=>{b.textContent='Copiado'},()=>{const o=$('out');o.style.cssText='width:100%;min-height:200px';o.select();b.textContent='Selecciona el texto y cópialo'});return}
+ else return;
+ render()});
+function setLv(k,id,l){l=Math.max(1,Math.min(4,l));
+ if(k==='s'){S.sS=id;if(S.v[id]!==l)setStu(id,l)}
+ else{S.sE=id;if(S.e[id]!==l){S.e[id]=l;S.man=[...new Set([...(S.man||[]),id])];S.moved=[];S.msg='Ajuste manual de las necesidades de apoyo.'}}
+ render()}
+const lvY=(t,cy)=>{const r=t.getBoundingClientRect();return Math.round(4-(cy-r.top-TP)/(r.height-2*TP)*3)};
+let drg=null;
+document.addEventListener('pointerdown',ev=>{const t=ev.target.closest('.trk[data-k]');if(!t)return;ev.preventDefault();drg={k:t.dataset.k,id:t.dataset.id};setLv(drg.k,drg.id,lvY(t,ev.clientY));const n=document.querySelector(`.trk[data-k="${drg.k}"][data-id="${drg.id}"]`);if(n)n.focus({preventScroll:true})});
+document.addEventListener('pointermove',ev=>{if(!drg)return;const t=document.querySelector(`.trk[data-k="${drg.k}"][data-id="${drg.id}"]`);if(!t)return;const l=Math.max(1,Math.min(4,lvY(t,ev.clientY))),cur=drg.k==='s'?S.v[drg.id]:S.e[drg.id];if(l!==cur){setLv(drg.k,drg.id,l);const n=document.querySelector(`.trk[data-k="${drg.k}"][data-id="${drg.id}"]`);if(n)n.focus({preventScroll:true})}});
+const drgEnd=()=>{drg=null};document.addEventListener('pointerup',drgEnd);document.addEventListener('pointercancel',drgEnd);
+document.addEventListener('keydown',ev=>{const t=ev.target.closest&&ev.target.closest('.trk');if(!t)return;const k=t.dataset.k,id=t.dataset.id,cur=k==='s'?S.v[id]:S.e[id];
+ let d=0;if(ev.key==='ArrowUp'||ev.key==='ArrowRight')d=1;else if(ev.key==='ArrowDown'||ev.key==='ArrowLeft')d=-1;else return;
+ ev.preventDefault();setLv(k,id,cur+d);const n=document.querySelector(`.trk[data-k="${k}"][data-id="${id}"]`);if(n)n.focus({preventScroll:true})});
+const onIn=ev=>{const el=ev.target,id=el.id;if(id==='ob'){S.ob=el.value;summary();save()}};
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+$('ob').value=S.ob||'';
+render();
+// La navegación avisa de qué dominio se ve (A, P, B o T = los nueve a la vez)
+window.EQ={view(k,d){VW=d;S.msg='';S.moved=[];
+ if(k==='alumno'&&!inV(stuById(S.sS).d))S.sS=STU.find(x=>x.d===d).id;
+ if(k==='apoyos'&&!inV(DOM[S.sE][0]||'B'))S.sE=ENV.find(a=>(DOM[a.id][0]||'B')===d).id;
+ render()},quiet(){S.msg='';S.moved=[];render()}};
+}
+</script>
+<script>
+{
+const box=document.getElementById('tipbox');let cur=null,pin=false;
+function show(el){if(cur&&cur!==el)cur.classList.remove('on');cur=el;el.classList.add('on');if(el.dataset.h)box.innerHTML=el.dataset.tip;else box.textContent=el.dataset.tip;box.hidden=false;
+ const r=el.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
+ let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+ box.style.left=x+'px';box.style.top=y+'px'}
+function hide(){if(cur)cur.classList.remove('on');cur=null;pin=false;box.hidden=true}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.tip');if(t&&!pin)show(t)});
+document.addEventListener('mouseout',e=>{const t=e.target.closest('.tip');if(t&&!pin&&!t.contains(e.relatedTarget))hide()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('.tip');if(t)show(t)});
+document.addEventListener('focusout',e=>{if(e.target.closest('.tip')&&!pin)hide()});
+document.addEventListener('click',e=>{const t=e.target.closest('.tip');if(t){if(pin&&cur===t)hide();else{show(t);pin=true}}else if(pin)hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('scroll',()=>{if(cur)hide()},{passive:true});
+}
+</script>
+<script>
+(function(){var b=document.getElementById('puente'),ov=document.getElementById('pzov'),inn=document.getElementById('pzin'),x=document.getElementById('pzx');if(!b)return;
+function open(){if(!inn.firstChild){var c=b.querySelector('svg').cloneNode(true);c.removeAttribute('role');inn.appendChild(c)}ov.classList.add('on');document.body.style.overflow='hidden';x.focus()}
+function close(){ov.classList.remove('on');document.body.style.overflow='';b.focus()}
+b.addEventListener('click',open);x.addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov||e.target===inn)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+window.addEventListener('hashchange',function(){if(ov.classList.contains('on'))close()});})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DOM3=[['aprendizaje','Aprendizaje','A'],['participacion','Participación','P'],['bienestar','Bienestar','B']],TODO=['todo','Los nueve ejes juntos','T'];
+// [pantalla, apartado, texto del botón «Siguiente» que lleva hasta aquí]
+const SEQ=[['inicio','que',''],['etapa','','Empezar'],['hipotesis','','Hipótesis'],
+ ...DOM3.map(([k,n],i)=>['alumno',k,i?n:'Alumno']),
+ ...DOM3.map(([k,n],i)=>['apoyos',k,i?n:'Apoyos']),
+ ['barreras','que','Barreras'],['barreras','ejes','Indicar el efecto de las barreras en cada eje'],
+ ['resultado','modelo','Ver el resultado'],['resultado','mapa','Ver el mapa de apoyos estimado'],['informe','observaciones','Informe'],['informe','texto','Ver el informe']];
+const STEPS=[['inicio','Inicio'],['etapa','1. Etapa'],['hipotesis','2. Hipótesis'],['alumno','3. Alumno'],['apoyos','4. Apoyos'],['barreras','5. Barreras'],['resultado','Resultado'],['informe','Informe']];
+const id=(s,p)=>p?s+'-'+p:s,first=s=>SEQ.find(x=>x[0]===s)[1];
+$('steps').innerHTML=STEPS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
+document.querySelectorAll('.pills[data-p]').forEach(e=>{e.innerHTML=[...DOM3,TODO].map(([k,n])=>`<button data-go="${e.dataset.p}-${k}">${n}</button>`).join('')});
+let cur='';
+// El informe se ve por apartados plegables; «Copiar informe» copia siempre el texto completo
+const rep=$('rep');function fold(){const hs=[...rep.children].filter(e=>e.tagName==='H4');if(!hs.length)return;
+ hs.forEach((h,i)=>{const d=document.createElement('details'),s=document.createElement('summary'),c=document.createElement('div');d.name='rep';d.open=!i;s.textContent=h.textContent;
+  let e=h.nextElementSibling;while(e&&e.tagName!=='H4'&&!e.classList.contains('foot')){const x=e.nextElementSibling;c.append(e);e=x}
+  d.append(s,c);h.replaceWith(d)})}
+const repObs=new MutationObserver(fold);repObs.observe(rep,{childList:true});fold();
+function parse(h){let [s,p='']=h.split('-');if(!STEPS.some(x=>x[0]===s))s='inicio';
+ const scr=document.querySelector(`[data-screen="${s}"]`);
+ const ok=[...scr.querySelectorAll('.pills [data-go]')].filter(b=>!b.hidden).map(b=>b.dataset.go);
+ if(ok.length&&!ok.includes(id(s,p)))p=first(s);if(!ok.length)p='';
+ return [s,p]}
+function show(){
+ const noLim=!$('lims').textContent.trim();document.querySelector('[data-go="resultado-limites"]').hidden=noLim;
+ const [s,p]=parse(location.hash.slice(1)),me=id(s,p),moved=me!==cur;cur=me;
+ document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===s));
+ const scr=document.querySelector('.screen.on');
+ scr.querySelectorAll('.pane').forEach(e=>e.classList.toggle('on',e.dataset.pane===p));
+ const mark=(b,on)=>{b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')};
+ document.querySelectorAll('.pills [data-go]').forEach(b=>mark(b,b.dataset.go===me));
+ document.querySelectorAll('#steps button').forEach(b=>{mark(b,b.dataset.go===s);
+  if(b.dataset.go===s){const n=$('steps');n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2}});
+ document.body.classList.toggle('vt',p==='todo');document.body.classList.toggle('d1',p==='aprendizaje');
+ if(moved){if(s==='alumno'||s==='apoyos')EQ.view(s,[...DOM3,TODO].find(x=>x[0]===p)[2]);else EQ.quiet()}
+ // Una pestaña que no está en el recorrido (p. ej., «Límites») cuenta como la última de su pantalla
+ let i=SEQ.findIndex(x=>id(x[0],x[1])===me),pi=i-1;
+ if(i<0){i=SEQ.findLastIndex(x=>x[0]===s);pi=SEQ.findIndex(x=>x[0]===s)-1}
+ const a=SEQ[pi],n=SEQ[i+1],pv=$('prev'),nx=$('next');
+ pv.style.visibility=a?'visible':'hidden';pv.innerHTML='<span aria-hidden="true">←</span> Anterior';pv.dataset.go=a?id(a[0],a[1]):'';
+ nx.style.visibility=n?'visible':'hidden';nx.innerHTML=(n?n[2]:'')+' <span aria-hidden="true">→</span>';nx.dataset.go=n?id(n[0],n[1]):'';
+ if(moved)window.scrollTo(0,0)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b||!b.dataset.go)return;
+ const [s,p]=parse(b.dataset.go),to=id(s,p);if(to===cur)return;
+ // Cambiar de pestaña no llena el historial: «Atrás» en el móvil vuelve a la pantalla anterior
+ if(b.closest('.pills')){history.replaceState(null,'','#'+to);show()}else location.hash=to});
+window.addEventListener('hashchange',show);show();
+}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
